@@ -1,0 +1,454 @@
+/* Cosmic Hero Animation Styles */
+
+/* Add CSS splitting animations for text effects */
+[data-splitting] {
+  visibility: visible; /* Changed from hidden to visible */
+}
+
+[data-splitting].loaded {
+  visibility: visible;
+}
+
+[data-splitting] .word {
+  display: inline-block;
+}
+
+[data-splitting] .char {
+  display: inline-block;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--char-index) * 0.05s);
+}
+
+.splitting .char {
+  animation: charReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc((var(--char-index) / 20) * 1s);
+}
+
+@keyframes charReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Base styles for morphing gradients */
+.morphing-gradient {
+  animation-name: morphBlob;
+  animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+
+@keyframes morphBlob {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%;
+    transform: translate(5%, 5%) rotate(1deg);
+  }
+  66% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: translate(-5%, -5%) rotate(-1deg);
+  }
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Star effects */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.twinkling-star {
+  animation: starTwinkle 3s infinite ease-in-out;
+  animation-delay: calc(var(--star-delay, 0) * 1s);
+}
+
+/* Floating animation for decorative elements */
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(calc(var(--float-intensity, 1) * -15px)) rotate(calc(var(--float-rotation, 1) * 5deg));
+  }
+}
+
+.floating-element {
+  animation: floatElement 6s ease-in-out infinite;
+  animation-delay: calc(var(--float-delay, 0) * 1s);
+}
+
+/* Glow effect animations */
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px var(--glow-color, rgba(147, 51, 234, 0.3))) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 30px var(--glow-color, rgba(147, 51, 234, 0.5))) brightness(1.2);
+  }
+}
+
+.glow-pulse {
+  --glow-color: rgba(147, 51, 234, 0.3);
+  animation: glowPulse 4s infinite alternate;
+}
+
+/* Cosmic Ray effect */
+@keyframes cosmicRay {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--ray-angle, 0) * 1deg)) translateX(-120%);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  40% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--ray-angle, 0) * 1deg)) translateX(120%);
+  }
+}
+
+.cosmic-ray {
+  --ray-angle: 45;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(147, 51, 234, 0.3),
+    rgba(147, 51, 234, 0.8),
+    rgba(147, 51, 234, 0.3), 
+    transparent
+  );
+  transform-origin: center;
+  animation: cosmicRay 12s infinite linear;
+}
+
+/* Subheadline Animation Specific */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shine {
+  animation: shine 5s linear infinite;
+  background-size: 200% 100%;
+  background-image: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.5), 
+    transparent
+  );
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(147, 51, 234, 0.3), 0 0 12px rgba(147, 51, 234, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(147, 51, 234, 0.6), 0 0 20px rgba(147, 51, 234, 0.3);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* Animated text backdrop */
+@keyframes backdrop-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scaleY(0.97) skewX(-3deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scaleY(1.03) skewX(-1deg);
+  }
+}
+
+.animate-backdrop-pulse {
+  animation: backdrop-pulse 4s ease-in-out infinite;
+}
+
+/* Pulsing Glow Effect Animation */
+@keyframes pulsing-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(147, 51, 234, 1), 
+                0 0 10px rgba(147, 51, 234, 0.8);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(147, 51, 234, 0.7), 
+                0 0 15px rgba(147, 51, 234, 0.5);
+    opacity: 0.3;
+  }
+}
+
+.pulsing-glow {
+  position: relative;
+}
+
+.pulsing-glow::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 8px;
+  background: transparent;
+  z-index: -1;
+  animation: pulsing-glow 2s ease-in-out infinite;
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 0 5px rgba(147, 51, 234, 1), 
+              0 0 10px rgba(147, 51, 234, 0.8);
+  filter: blur(3px);
+}
+
+.pulsing-glow-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 4px rgba(147, 51, 234, 0.5);
+  animation: text-pulse 2s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% {
+    text-shadow: 0 0 2px rgba(147, 51, 234, 0.7), 
+                 0 0 4px rgba(147, 51, 234, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 5px rgba(147, 51, 234, 0.9), 
+                 0 0 10px rgba(147, 51, 234, 0.7);
+  }
+}
+
+/* Enhanced 3D Card Effect */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateZ(20px) translateY(0);
+  }
+  50% {
+    transform: translateZ(30px) translateY(-10px);
+  }
+}
+
+.float3d-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.float3d-element {
+  transform: translateZ(0);
+  transition: transform 0.3s ease-out;
+}
+
+.float3d-container:hover .float3d-element {
+  animation: float3D 4s ease-in-out infinite;
+}
+
+/* 3D transformation effects */
+.transform3d-hover {
+  transition: transform 0.3s ease-out;
+  transform: perspective(1000px) rotateX(0) rotateY(0);
+}
+
+.transform3d-hover:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(5deg) translateZ(10px);
+}
+
+/* Enhanced Card Effect with Depth */
+.depth-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.depth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -2;
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.5),
+    rgba(79, 70, 229, 0.5)
+  );
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(15px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.depth-card:hover {
+  transform: translateY(-5px);
+}
+
+.depth-card:hover::before {
+  opacity: 0.3;
+  transform: translateY(5px);
+}
+
+/* Enhanced depth effect for containers */
+.depth-container {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.depth-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateZ(-10px);
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.2);
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.depth-container:hover::after {
+  opacity: 0.5;
+}
+
+@keyframes buttonStardust {
+  0% {
+    transform: translateX(-100%) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.button-stardust {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-stardust::before {
+  content: '✨';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  animation: buttonStardust 2s linear infinite;
+}
+
+/* Enhanced text entry animations */
+.reveal-letter-by-letter .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: revealLetter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes revealLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-letter-by-letter .char {
+  animation-delay: calc(var(--char-index) * 0.03s);
+}
+
+/* Enhanced button hover effect */
+.enhanced-cta-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.enhanced-cta-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.3s ease;
+}
+
+.enhanced-cta-btn:hover::after {
+  left: 100%;
+  transition: all 0.8s ease;
+}
+
+/* Typography */
+.stardust-text {
+  opacity: 0;
+  animation: stardustReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stardustReveal {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .morphing-gradient,
+  .twinkling-star,
+  .floating-element,
+  .glow-pulse,
+  .cosmic-ray,
+  .animate-shine,
+  .animate-glow-pulse,
+  .animate-backdrop-pulse,
+  .pulsing-glow::before,
+  .pulsing-glow-text,
+  .float3d-element,
+  .transform3d-hover,
+  .depth-card,
+  .depth-container::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,212 @@
+/* Pricing Table Styles */
+.pricing-card {
+  @apply relative overflow-hidden rounded-xl transition-all duration-500;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.08),
+    rgba(79, 70, 229, 0.08),
+    rgba(147, 51, 234, 0.12)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 51, 234, 0.15);
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 20px rgba(147, 51, 234, 0.2),
+    0 0 40px rgba(147, 51, 234, 0.1);
+}
+
+.popular-package {
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.12),
+    rgba(79, 70, 229, 0.12),
+    rgba(147, 51, 234, 0.18)
+  );
+  border: 2px solid rgba(74, 222, 128, 0.4);
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+  transform: scale(1.02);
+  z-index: 5;
+}
+
+.popular-package:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.price-animation {
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.price-animation::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to right, transparent, rgba(147, 51, 234, 0.3), transparent);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.price-animation.animate::after {
+  animation: shimmer 1s ease-out;
+}
+
+@keyframes shimmer {
+  0% { 
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% { 
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Pricing Toggle */
+.pricing-toggle {
+  @apply inline-flex items-center bg-white/5 rounded-full p-1 border border-purple-500/20;
+}
+
+.toggle-option {
+  @apply px-4 py-2 rounded-full text-sm transition-all duration-300 relative;
+}
+
+.toggle-option.active {
+  @apply bg-purple-500/20 text-white;
+}
+
+.savings-badge {
+  @apply absolute -top-2 -right-2 bg-green-500 text-white text-xs px-1 rounded-full;
+}
+
+.switch {
+  @apply relative inline-block w-12 h-6 mx-2;
+}
+
+.switch input {
+  @apply opacity-0 w-0 h-0;
+}
+
+.slider {
+  @apply absolute cursor-pointer top-0 left-0 right-0 bottom-0 bg-white/10 transition-all duration-300 rounded-full;
+}
+
+.slider:before {
+  @apply absolute content-[''] h-4 w-4 left-1 bottom-1 bg-white transition-all duration-300 rounded-full;
+}
+
+input:checked + .slider {
+  @apply bg-purple-500/30;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Bundle Builder */
+.bundle-option {
+  @apply relative p-3 rounded-lg cursor-pointer transition-all duration-300;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bundle-option:hover {
+  border-color: rgba(147, 51, 234, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bundle-option.selected {
+  border: 2px solid rgba(147, 51, 234, 0.5);
+  background: rgba(147, 51, 234, 0.1);
+}
+
+/* Bundle Suggestions */
+.bundle-suggestion {
+  @apply p-4 rounded-lg transition-all duration-300 cursor-pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bundle-suggestion:hover {
+  border-color: rgba(147, 51, 234, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bundle-suggestion.selected {
+  border-color: rgba(147, 51, 234, 0.5);
+  background: rgba(147, 51, 234, 0.1);
+}
+
+/* Button Styles */
+.cosmic-btn {
+  @apply relative overflow-hidden rounded-lg px-10 py-5 font-semibold transition-all duration-500;
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.2), 
+    rgba(79, 70, 229, 0.2),
+    rgba(147, 51, 234, 0.3)
+  );
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  font-size: 1.2rem;
+  font-family: 'Exo 2', 'Rajdhani', sans-serif;
+}
+
+.cosmic-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 0 30px rgba(147, 51, 234, 0.4),
+    0 0 60px rgba(147, 51, 234, 0.2);
+}
+
+/* Animation for price changes */
+@keyframes numberScramble {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.price-scramble {
+  animation: numberScramble 0.5s ease-out;
+}
+
+/* Mobile Service Grid Styles */
+@media (max-width: 768px) {
+  /* 2x2 Grid for mobile service buttons */
+  .mobile-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-service-button {
+    min-width: 140px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .mobile-service-button.active {
+    background-color: rgba(147, 51, 234, 1);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(147, 51, 234, 0.2);
+  }
+
+  .mobile-service-button:not(.active) {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(147, 51, 234, 0.2);
+    color: #d1d5db;
+  }
+
+  .mobile-service-button:not(.active):hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}

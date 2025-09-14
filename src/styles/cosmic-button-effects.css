@@ -1,0 +1,838 @@
+/* ==== Cosmic Button Effects ====
+   Advanced visual effects for buttons with otherworldly animations
+   Includes: floating animations, pulsing glows, dynamic gradients,
+   ripple effects, particle animations, and dimensional transforms
+*/
+
+/* ==== Base Button Classes with Enhanced Effects ==== */
+
+.cosmic-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  user-select: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, box-shadow;
+  
+  /* Gradient background with improved animation */
+  background: linear-gradient(
+    135deg,
+    rgba(147, 51, 234, 0.3),
+    rgba(79, 70, 229, 0.3),
+    rgba(147, 51, 234, 0.4)
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  
+  /* Enhanced border styling */
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  
+  /* Base shadow and glow */
+  box-shadow: 
+    0 0 15px rgba(147, 51, 234, 0.3),
+    0 0 30px rgba(147, 51, 234, 0.1),
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  
+  /* Text styling */
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary button variant with translucent style */
+.cosmic-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  user-select: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, box-shadow;
+  
+  /* Frosted glass effect with background blur */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  /* Subtle inner shadow to add depth */
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  
+  /* Improved border with subtle color shift */
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  
+  /* Text styling */
+  color: #fff;
+}
+
+/* ==== Enhanced Hover States ==== */
+
+/* Primary button hover */
+.cosmic-btn:hover:not(:disabled) {
+  /* Enhanced 3D transform on hover */
+  transform: translateY(-3px) scale(1.02) translateZ(10px);
+  
+  /* Intensified glow effect */
+  box-shadow: 
+    0 0 20px rgba(147, 51, 234, 0.6),
+    0 0 40px rgba(147, 51, 234, 0.3),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  
+  /* Brighter background gradient */
+  background-image: linear-gradient(
+    135deg,
+    rgba(147, 51, 234, 0.5),
+    rgba(79, 70, 229, 0.5),
+    rgba(147, 51, 234, 0.6)
+  );
+}
+
+/* Secondary button hover */
+.cosmic-btn-secondary:hover:not(:disabled) {
+  /* Enhanced 3D transform */
+  transform: translateY(-2px) scale(1.01) translateZ(5px);
+  
+  /* More visible glass effect */
+  background: rgba(255, 255, 255, 0.12);
+  
+  /* Subtle glow */
+  box-shadow: 
+    0 0 10px rgba(147, 51, 234, 0.3),
+    0 0 20px rgba(147, 51, 234, 0.1),
+    0 6px 8px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  
+  /* Enhanced border */
+  border-color: rgba(147, 51, 234, 0.6);
+}
+
+/* Active/pressed state for primary */
+.cosmic-btn:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: 
+    0 0 15px rgba(147, 51, 234, 0.4),
+    0 0 30px rgba(147, 51, 234, 0.2),
+    0 2px 4px -1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Active/pressed state for secondary */
+.cosmic-btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Focus states for accessibility */
+.cosmic-btn:focus-visible,
+.cosmic-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 2px rgba(255, 255, 255, 0.7),
+    0 0 0 4px rgba(147, 51, 234, 0.7);
+}
+
+/* Disabled states */
+.cosmic-btn:disabled,
+.cosmic-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+/* ==== Advanced Animation and Visual Effects ==== */
+
+/* Cosmic Glow Pulse Animation */
+.cosmic-glow {
+  animation: cosmicPulse 3s infinite alternate-reverse;
+}
+
+@keyframes cosmicPulse {
+  0% {
+    box-shadow: 
+      0 0 15px rgba(147, 51, 234, 0.3),
+      0 0 30px rgba(147, 51, 234, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(147, 51, 234, 0.5),
+      0 0 40px rgba(147, 51, 234, 0.2),
+      0 0 60px rgba(147, 51, 234, 0.1);
+  }
+  100% {
+    box-shadow: 
+      0 0 25px rgba(147, 51, 234, 0.4),
+      0 0 50px rgba(147, 51, 234, 0.2),
+      0 0 70px rgba(147, 51, 234, 0.1);
+  }
+}
+
+/* Background Gradient Animation */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating Animation */
+.cosmic-float {
+  animation: floatingButton 6s ease-in-out infinite;
+}
+
+@keyframes floatingButton {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Ripple Effect */
+.cosmic-btn-ripple,
+.cosmic-btn-secondary.cosmic-btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-btn-ripple:after,
+.cosmic-btn-secondary.cosmic-btn-ripple:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.cosmic-btn-ripple:focus:not(:active)::after,
+.cosmic-btn-secondary.cosmic-btn-ripple:focus:not(:active)::after {
+  animation: rippleEffect 1s ease-out;
+}
+
+/* For click events handled via JS */
+.cosmic-btn-ripple.ripple-active:after,
+.cosmic-btn-secondary.cosmic-btn-ripple.ripple-active:after {
+  animation: rippleEffect 1s ease-out;
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.6;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+/* Dimensional Button Effect */
+.cosmic-dimension {
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 6px rgba(50, 50, 93, 0.11),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+}
+
+.cosmic-dimension:hover {
+  transform: translateY(-4px) rotateX(3deg) rotateY(3deg);
+  box-shadow: 
+    0 10px 20px rgba(50, 50, 93, 0.15),
+    0 6px 6px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.cosmic-dimension:active {
+  transform: translateY(-1px) rotateX(1deg) rotateY(1deg);
+}
+
+/* Pulsing Animation */
+.cosmic-pulse {
+  animation: buttonPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Border Animation */
+.cosmic-border {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cosmic-border::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -1px;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #9333EA 0deg,
+    #4F46E5 120deg,
+    #EC4899 240deg,
+    #9333EA 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.cosmic-border::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: inherit;
+  border-radius: calc(0.5rem - 2px);
+  transition: all 0.6s;
+}
+
+.cosmic-border:hover::before {
+  opacity: 1;
+  animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==== Particle Effects ==== */
+
+/* Stardust Button with Particles */
+.cosmic-stardust {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-stardust::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image: radial-gradient(
+    2px 2px at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    rgba(255, 255, 255, 0.8),
+    transparent
+  ),
+  radial-gradient(
+    1px 1px at calc(var(--x, 0) * 1px - 20px) calc(var(--y, 0) * 1px - 20px),
+    rgba(255, 255, 255, 0.6),
+    transparent
+  ),
+  radial-gradient(
+    1.5px 1.5px at calc(var(--x, 0) * 1px + 20px) calc(var(--y, 0) * 1px + 20px),
+    rgba(147, 51, 234, 0.8),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: -1;
+  transform: translateZ(0);
+}
+
+.cosmic-stardust:hover::before {
+  opacity: 1;
+}
+
+/* Subtle geometric patterns */
+.cosmic-geometry {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-geometry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(45deg, transparent 95%, rgba(147, 51, 234, 0.2) 100%),
+    linear-gradient(-45deg, transparent 95%, rgba(147, 51, 234, 0.2) 100%),
+    linear-gradient(135deg, transparent 95%, rgba(79, 70, 229, 0.2) 100%);
+  background-size: 30px 30px;
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+  transform: scale(1.5);
+  pointer-events: none;
+}
+
+.cosmic-geometry:hover::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: geometryShift 10s linear infinite;
+}
+
+@keyframes geometryShift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 30px 30px;
+  }
+}
+
+/* Laser effect on hover */
+.cosmic-laser {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-laser::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: all 0.1s;
+  z-index: 1;
+}
+
+.cosmic-laser:hover::before {
+  animation: laserSweep 1.5s infinite;
+}
+
+@keyframes laserSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Cosmic energy ring */
+.cosmic-ring {
+  position: relative;
+}
+
+.cosmic-ring::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  background: linear-gradient(
+    135deg,
+    #9333EA,
+    #4F46E5,
+    #EC4899,
+    #9333EA
+  ) border-box;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) padding-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  z-index: -1;
+}
+
+.cosmic-ring:hover::after {
+  opacity: 1;
+  animation: ringRotate 3s linear infinite;
+}
+
+@keyframes ringRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==== Button Text Effects ==== */
+
+/* Text glow effect */
+.cosmic-text-glow {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  transition: text-shadow 0.3s;
+}
+
+.cosmic-text-glow:hover {
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 20px rgba(147, 51, 234, 0.8);
+}
+
+/* Button icon animations */
+.cosmic-btn svg,
+.cosmic-btn-secondary svg {
+  transition: all 0.3s;
+}
+
+.cosmic-btn:hover svg,
+.cosmic-btn-secondary:hover svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+/* Animated arrow icon */
+.btn-arrow svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-arrow:hover svg {
+  transform: translateX(5px);
+}
+
+/* ==== Accessibility Enhancements ==== */
+
+/* High contrast focus states */
+@media (prefers-contrast: more) {
+  .cosmic-btn:focus-visible,
+  .cosmic-btn-secondary:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion preference support */
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-btn,
+  .cosmic-btn-secondary,
+  .cosmic-glow,
+  .cosmic-float,
+  .cosmic-pulse,
+  .cosmic-stardust::before,
+  .cosmic-geometry::before,
+  .cosmic-laser::before,
+  .cosmic-border::before,
+  .cosmic-ring::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .cosmic-btn:hover,
+  .cosmic-btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+  
+  .cosmic-btn:active,
+  .cosmic-btn-secondary:active {
+    transform: translateY(0);
+  }
+}
+
+/* ==== Custom Button Variants ==== */
+
+/* Nebula button: shifting galaxy colors */
+.cosmic-btn.nebula {
+  background: linear-gradient(
+    135deg,
+    rgba(147, 51, 234, 0.4),
+    rgba(79, 70, 229, 0.4),
+    rgba(236, 72, 153, 0.4)
+  );
+  animation: nebulaShift 15s ease infinite;
+  background-size: 400% 400%;
+}
+
+.cosmic-btn.nebula:hover {
+  animation: nebulaShift 8s ease infinite;
+}
+
+@keyframes nebulaShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Quantum button: vibrating energy */
+.cosmic-btn.quantum,
+.cosmic-btn-secondary.quantum {
+  animation: quantumVibration 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes quantumVibration {
+  0% { transform: translateX(-0.5px); }
+  100% { transform: translateX(0.5px); }
+}
+
+.cosmic-btn.quantum:hover,
+.cosmic-btn-secondary.quantum:hover {
+  animation: quantumVibration 0.2s ease-in-out infinite alternate;
+}
+
+/* Stellar button: explosive energy */
+.cosmic-btn.stellar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(147, 51, 234, 0.8) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cosmic-btn.stellar:hover::before {
+  opacity: 1;
+}
+
+/* Nova button: explosive ripple on click */
+.cosmic-btn.nova:active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(147, 51, 234, 0.8) 30%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  animation: novaExplosion 0.8s ease-out forwards;
+}
+
+@keyframes novaExplosion {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(50);
+    opacity: 0;
+  }
+}
+
+/* Cosmic noise (subtle static) */
+.cosmic-noise {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 200px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.cosmic-noise:hover::before {
+  opacity: 0.5;
+  animation: noiseShift 2s linear infinite;
+}
+
+@keyframes noiseShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Hyperspace: movement illusion */
+.cosmic-hyperspace {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-hyperspace::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 20px,
+    rgba(147, 51, 234, 0.05) 20px,
+    rgba(147, 51, 234, 0.05) 40px
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+
+.cosmic-hyperspace:hover::before {
+  opacity: 1;
+  animation: hyperspaceMove 0.5s linear infinite;
+}
+
+@keyframes hyperspaceMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(40px); }
+}
+
+/* ==== JavaScript Integration Hooks ==== */
+
+/* For mouse position tracking */
+.btn-position-aware {
+  --x: 50;
+  --y: 50;
+}
+
+/* For ripple effect from JS */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: rippleAnimation 0.6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ==== Helper Classes for Button Content ==== */
+
+/* Centered icon and text */
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Spaced between content */
+.btn-content-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* ==== Button Size Variants ==== */
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 0.875rem 1.75rem;
+  font-size: 1.125rem;
+}
+
+.btn-xl {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+}
+
+/* ==== Full Width Button ==== */
+.btn-full {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==== Responsive Design ==== */
+@media (max-width: 640px) {
+  .cosmic-btn,
+  .cosmic-btn-secondary {
+    padding: 0.625rem 1.25rem;
+  }
+  
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .btn-xl {
+    padding: 0.875rem 1.75rem;
+  }
+  
+  /* Enhance tap targets on mobile */
+  .cosmic-btn,
+  .cosmic-btn-secondary {
+    min-height: 44px;
+  }
+}
+
+/* Responsive hover effects - ensure they only apply on devices that support hover */
+@media (hover: hover) {
+  .cosmic-btn:hover,
+  .cosmic-btn-secondary:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Target high-end devices for more intense effects */
+@media (min-width: 1200px) and (min-height: 800px) {
+  .cosmic-btn.nebula,
+  .cosmic-btn-secondary.nebula {
+    background-size: 500% 500%;
+  }
+  
+  .cosmic-glow {
+    animation-duration: 4s;
+  }
+  
+  .cosmic-stardust::before {
+    background-size: 200% 200%;
+  }
+}

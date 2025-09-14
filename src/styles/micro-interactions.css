@@ -1,0 +1,735 @@
+/* ==== MODERN MICRO-INTERACTIONS SYSTEM ====
+   8 Engaging Animation Concepts for Enhanced User Experience
+   Duration: 200-400ms | Accessible | Performance Optimized
+*/
+
+/* ==== 1. PREMIUM BADGE MAGNETISM (Enhanced Inspected Element) ====
+   Element: Premium badge/pill components
+   Trigger: Hover + Click
+   Duration: 300ms with elastic easing
+   Use Case: Brand badges, achievement indicators, status pills
+*/
+
+.premium-badge-magnetic {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.premium-badge-magnetic:hover {
+  transform: translateY(-3px) scale(1.05) rotateX(5deg);
+  box-shadow: 
+    0 8px 25px rgba(147, 51, 234, 0.3),
+    0 4px 12px rgba(147, 51, 234, 0.2);
+}
+
+.premium-badge-magnetic:active {
+  transform: translateY(-1px) scale(1.02);
+  transition: all 0.1s ease-out;
+}
+
+/* Crown icon bounce effect */
+.premium-badge-magnetic .crown-icon {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.premium-badge-magnetic:hover .crown-icon {
+  animation: crownBounce 0.4s ease-out;
+  transform: scale(1.2);
+}
+
+@keyframes crownBounce {
+  0% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.3) translateY(-3px); }
+  100% { transform: scale(1.2) translateY(0); }
+}
+
+/* Text shimmer on hover */
+.premium-badge-magnetic .text-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: textShimmer 2s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: -200% 0; }
+  50% { background-position: 200% 0; }
+}
+
+/* ==== 2. ELASTIC BUTTON PRESS ====
+   Element: Primary CTA buttons
+   Trigger: Click/Tap
+   Duration: 250ms elastic easing
+   Use Case: Main action buttons, purchase buttons, form submissions
+*/
+
+.elastic-button {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-origin: center;
+}
+
+.elastic-button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.elastic-button:active {
+  animation: elasticPress 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes elasticPress {
+  0% { transform: scale(1.02); }
+  50% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Ripple effect for elastic buttons */
+.elastic-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.elastic-button.ripple-active::after {
+  animation: elasticRipple 0.4s ease-out;
+}
+
+@keyframes elasticRipple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+  }
+  100% {
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+  }
+}
+
+/* ==== 3. MORPHING ICON STATES ====
+   Element: Navigation icons, status indicators
+   Trigger: State change, hover
+   Duration: 300ms smooth easing
+   Use Case: Menu toggles, expand/collapse, status changes
+*/
+
+.morphing-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+  overflow: hidden;
+}
+
+/* Menu to X transformation */
+.morphing-icon.menu-to-x .line-1 {
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+.morphing-icon.menu-to-x.active .line-1 {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.morphing-icon.menu-to-x .line-2 {
+  transition: opacity 0.3s ease;
+}
+
+.morphing-icon.menu-to-x.active .line-2 {
+  opacity: 0;
+}
+
+.morphing-icon.menu-to-x .line-3 {
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+.morphing-icon.menu-to-x.active .line-3 {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+/* Chevron rotation for dropdowns */
+.morphing-icon.chevron {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morphing-icon.chevron.expanded {
+  transform: rotate(180deg);
+}
+
+/* Loading spinner morph */
+.morphing-icon.loading {
+  animation: iconSpin 1s linear infinite;
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==== 4. FLOATING CALL-TO-ACTION ====
+   Element: Floating action buttons
+   Trigger: Continuous animation + hover enhancement
+   Duration: 3s float cycle + 250ms hover
+   Use Case: Chat buttons, help buttons, primary actions
+*/
+
+.floating-cta {
+  animation: gentleFloat 3s ease-in-out infinite;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.floating-cta:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.1);
+  filter: drop-shadow(0 8px 16px rgba(147, 51, 234, 0.4));
+}
+
+.floating-cta:active {
+  transform: translateY(-3px) scale(1.05);
+  transition: all 0.1s ease-out;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Pulse ring effect */
+.floating-cta::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(147, 51, 234, 0.4);
+  opacity: 0;
+  transform: scale(0.8);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* ==== 5. LIQUID FILL BUTTONS ====
+   Element: Progress buttons, loading states
+   Trigger: Click + Progress indication
+   Duration: 400ms fill + continuous progress
+   Use Case: Form submissions, download buttons, purchase flows
+*/
+
+.liquid-fill-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-fill-button::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(
+    to top,
+    rgba(147, 51, 234, 0.8),
+    rgba(79, 70, 229, 0.6)
+  );
+  transition: height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 0;
+}
+
+.liquid-fill-button:hover::before {
+  height: 100%;
+}
+
+.liquid-fill-button.filling::before {
+  animation: liquidFill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes liquidFill {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+
+/* Button content stays above the liquid */
+.liquid-fill-button > * {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.liquid-fill-button:hover > * {
+  color: white;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* ==== 6. CARD STACK REVEAL ====
+   Element: Feature cards, product cards
+   Trigger: Hover
+   Duration: 350ms staggered
+   Use Case: Card galleries, feature showcases, product grids
+*/
+
+.card-stack {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-stack::before,
+.card-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  border: inherit;
+  z-index: -1;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-stack::before {
+  transform: translateY(4px) translateX(-2px) rotateX(-2deg);
+  opacity: 0.6;
+}
+
+.card-stack::after {
+  transform: translateY(8px) translateX(-4px) rotateX(-4deg);
+  opacity: 0.3;
+}
+
+.card-stack:hover {
+  transform: translateY(-8px) rotateX(5deg) rotateY(-5deg);
+}
+
+.card-stack:hover::before {
+  transform: translateY(-4px) translateX(2px) rotateX(2deg);
+  opacity: 0.8;
+}
+
+.card-stack:hover::after {
+  transform: translateY(0px) translateX(4px) rotateX(4deg);
+  opacity: 0.5;
+}
+
+/* ==== 7. MAGNETIC CURSOR ATTRACTION ====
+   Element: Interactive icons, special buttons
+   Trigger: Mouse proximity
+   Duration: 200ms smooth
+   Use Case: Social media icons, special CTAs, interactive elements
+*/
+
+.magnetic-element {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+  cursor: pointer;
+}
+
+/* This effect is applied via JavaScript */
+.magnetic-element.attracted {
+  transform: translate(var(--mouse-x, 0), var(--mouse-y, 0)) scale(1.1);
+  filter: drop-shadow(0 4px 12px rgba(147, 51, 234, 0.4));
+}
+
+.magnetic-element:active {
+  transform: translate(var(--mouse-x, 0), var(--mouse-y, 0)) scale(0.95);
+  transition: transform 0.1s ease-out;
+}
+
+/* ==== 8. PROGRESSIVE LOADER DOTS ====
+   Element: Loading indicators, pagination
+   Trigger: Loading state
+   Duration: 1.2s infinite cycle
+   Use Case: Form submissions, data loading, step indicators
+*/
+
+.progressive-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.progressive-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(147, 51, 234, 0.3);
+  animation: progressivePulse 1.2s ease-in-out infinite;
+}
+
+.progressive-dots .dot:nth-child(1) { animation-delay: 0s; }
+.progressive-dots .dot:nth-child(2) { animation-delay: 0.2s; }
+.progressive-dots .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes progressivePulse {
+  0%, 80%, 100% {
+    transform: scale(1);
+    background: rgba(147, 51, 234, 0.3);
+  }
+  40% {
+    transform: scale(1.4);
+    background: rgba(147, 51, 234, 0.8);
+  }
+}
+
+/* ==== 9. SLIDE-UP NOTIFICATION ====
+   Element: Toast notifications, alerts
+   Trigger: Appearance/Dismissal
+   Duration: 300ms slide + 250ms fade
+   Use Case: Success messages, error alerts, info notifications
+*/
+
+.slide-notification {
+  transform: translateY(100%) scale(0.9);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slide-notification.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.slide-notification.hide {
+  transform: translateY(-20px) scale(0.95);
+  opacity: 0;
+  transition: all 0.25s ease-in;
+}
+
+/* Subtle shake on error notifications */
+.slide-notification.error.show {
+  animation: gentleShake 0.4s ease-in-out;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* ==== 10. ACCORDION SMOOTH EXPAND ====
+   Element: FAQ sections, collapsible content
+   Trigger: Click to expand/collapse
+   Duration: 350ms smooth
+   Use Case: FAQ sections, navigation menus, content panels
+*/
+
+.smooth-accordion {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.smooth-accordion .accordion-header {
+  transition: all 0.25s ease;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.smooth-accordion .accordion-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.smooth-accordion .accordion-content {
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-10px);
+}
+
+.smooth-accordion.expanded .accordion-content {
+  max-height: 500px; /* Adjust based on content */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chevron rotation */
+.smooth-accordion .chevron {
+  transition: transform 0.3s ease;
+}
+
+.smooth-accordion.expanded .chevron {
+  transform: rotate(180deg);
+}
+
+/* ==== 11. GLOW INTENSITY BUTTONS ====
+   Element: Secondary buttons, icon buttons
+   Trigger: Hover + Focus
+   Duration: 300ms glow build-up
+   Use Case: Secondary actions, icon buttons, social links
+*/
+
+.glow-intensity-button {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 rgba(147, 51, 234, 0);
+}
+
+.glow-intensity-button::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, #9333EA, #4F46E5, #EC4899);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.glow-intensity-button:hover,
+.glow-intensity-button:focus-visible {
+  box-shadow: 
+    0 0 20px rgba(147, 51, 234, 0.4),
+    0 0 40px rgba(147, 51, 234, 0.2);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.glow-intensity-button:hover::before,
+.glow-intensity-button:focus-visible::before {
+  opacity: 0.3;
+  animation: borderGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+  0% { filter: blur(2px); }
+  100% { filter: blur(4px); }
+}
+
+/* ==== 12. STAGGERED LIST ANIMATIONS ====
+   Element: Feature lists, menu items
+   Trigger: Page load, scroll into view
+   Duration: 200ms per item with 100ms stagger
+   Use Case: Feature lists, navigation menus, content reveals
+*/
+
+.staggered-list .list-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.staggered-list.animate .list-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.staggered-list .list-item:nth-child(1) { transition-delay: 0ms; }
+.staggered-list .list-item:nth-child(2) { transition-delay: 100ms; }
+.staggered-list .list-item:nth-child(3) { transition-delay: 200ms; }
+.staggered-list .list-item:nth-child(4) { transition-delay: 300ms; }
+.staggered-list .list-item:nth-child(5) { transition-delay: 400ms; }
+
+/* Hover enhancement for list items */
+.staggered-list .list-item:hover {
+  transform: translateX(8px) scale(1.02);
+  color: rgba(147, 51, 234, 1);
+}
+
+/* ==== 13. MICRO-BOUNCE FEEDBACK ====
+   Element: Success states, confirmations
+   Trigger: Success action completion
+   Duration: 400ms bounce
+   Use Case: Form success, purchase confirmation, task completion
+*/
+
+.micro-bounce {
+  animation: microBounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes microBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  50% { transform: scale(0.95); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Success state with color transition */
+.micro-bounce.success {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  animation: microBounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+             successGlow 0.6s ease-out;
+}
+
+@keyframes successGlow {
+  0% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+  50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ==== 14. BREATHE ANIMATION ====
+   Element: Attention-grabbing elements
+   Trigger: Continuous subtle animation
+   Duration: 4s breathing cycle
+   Use Case: Important notices, special offers, live indicators
+*/
+
+.breathe-animation {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+  }
+}
+
+/* Live indicator with pulse */
+.live-indicator {
+  position: relative;
+}
+
+.live-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 8px;
+  height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* ==== 15. GLASS MORPHISM HOVER ====
+   Element: Modern card components
+   Trigger: Hover
+   Duration: 300ms smooth transition
+   Use Case: Feature cards, pricing cards, content panels
+*/
+
+.glass-morph-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-morph-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.glass-morph-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-color: rgba(147, 51, 234, 0.3);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(147, 51, 234, 0.2);
+}
+
+.glass-morph-card:hover::before {
+  left: 100%;
+}
+
+/* ==== ACCESSIBILITY SUPPORT ====
+   Respect user preferences for reduced motion
+*/
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-badge-magnetic,
+  .elastic-button,
+  .morphing-icon,
+  .floating-cta,
+  .liquid-fill-button,
+  .card-stack,
+  .glass-morph-card,
+  .staggered-list .list-item {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  
+  .floating-cta::before,
+  .live-indicator::before {
+    animation: none !important;
+  }
+  
+  /* Simplified hover states for reduced motion */
+  .premium-badge-magnetic:hover,
+  .elastic-button:hover,
+  .glow-intensity-button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* ==== PERFORMANCE OPTIMIZATIONS ====
+   GPU acceleration and will-change properties
+*/
+
+.premium-badge-magnetic,
+.elastic-button,
+.floating-cta,
+.card-stack {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Contain layout shifts */
+.morphing-icon,
+.progressive-dots,
+.liquid-fill-button {
+  contain: layout style;
+}

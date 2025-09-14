@@ -1,0 +1,292 @@
+/* Form Styles for the Modal System
+   Includes input fields, checkboxes, and other form elements
+*/
+
+.form-input {
+  @apply w-full p-3 rounded-lg bg-white/5 border border-gray-700 focus:border-purple-500 focus:ring focus:ring-purple-500/20 transition-colors text-white;
+}
+
+.form-input::placeholder {
+  @apply text-gray-500;
+}
+
+.form-input:focus {
+  @apply outline-none;
+}
+
+.form-input.error {
+  @apply border-red-500;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-300 mb-1;
+}
+
+.form-error {
+  @apply text-red-500 text-xs mt-1;
+}
+
+.form-checkbox {
+  @apply rounded bg-white/5 border-gray-700 text-purple-500 focus:ring-purple-500/20;
+}
+
+.form-select {
+  @apply w-full p-3 rounded-lg bg-white/5 border border-gray-700 focus:border-purple-500 focus:ring focus:ring-purple-500/20 transition-colors text-white;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  appearance: none;
+}
+
+.form-textarea {
+  @apply w-full p-3 rounded-lg bg-white/5 border border-gray-700 focus:border-purple-500 focus:ring focus:ring-purple-500/20 transition-colors text-white;
+  min-height: 120px;
+}
+
+/* Modal Animation */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center;
+  animation: modalBackdropFadeIn 0.2s ease-out;
+  overflow: hidden !important;
+}
+
+.modal-content {
+  @apply bg-background-dark/95 backdrop-blur-md rounded-xl border border-purple-500/30 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden;
+  animation: modalContentFadeIn 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  @apply flex items-center justify-between p-6 border-b border-gray-800;
+  flex-shrink: 0;
+}
+
+.modal-body {
+  @apply overflow-y-auto;
+  max-height: calc(90vh - 130px);
+  flex: 1;
+  padding: 0; /* Remove default padding to allow component control */
+}
+
+.modal-footer {
+  @apply p-6 border-t border-gray-800 flex justify-end gap-3;
+}
+
+.modal-close-btn {
+  @apply p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors;
+}
+
+@keyframes modalBackdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalContentFadeIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95) translateY(10px);
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Form Success State */
+.form-success {
+  @apply text-center py-8;
+}
+
+.success-icon {
+  @apply w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6;
+}
+
+.success-heading {
+  @apply text-2xl font-bold mb-4;
+}
+
+.success-message {
+  @apply text-gray-300 mb-6;
+}
+
+/* Loading State */
+.form-loading {
+  @apply opacity-75 pointer-events-none;
+}
+
+.loading-spinner {
+  @apply animate-spin -ml-1 mr-3 h-5 w-5 text-white;
+}
+
+/* Custom Radio Button Styling */
+.custom-radio-container {
+  @apply relative flex items-center p-4 bg-white/5 rounded-lg border border-gray-700 cursor-pointer transition-all;
+}
+
+.custom-radio-container.selected {
+  @apply bg-purple-500/10 border-purple-500;
+}
+
+.custom-radio-input {
+  @apply absolute opacity-0 h-0 w-0;
+}
+
+.custom-radio-indicator {
+  @apply w-5 h-5 rounded-full border-2 border-gray-500 mr-3 relative transition-all flex items-center justify-center;
+}
+
+.custom-radio-container.selected .custom-radio-indicator {
+  @apply border-purple-500;
+}
+
+.custom-radio-indicator::after {
+  content: '';
+  @apply absolute w-2.5 h-2.5 rounded-full bg-purple-500 opacity-0 transition-opacity;
+}
+
+.custom-radio-container.selected .custom-radio-indicator::after {
+  @apply opacity-100;
+}
+
+.custom-radio-label {
+  @apply text-gray-300 transition-colors;
+}
+
+.custom-radio-container.selected .custom-radio-label {
+  @apply text-white;
+}
+
+/* Checkout Form Specific Styles */
+.checkout-form label {
+  @apply block text-sm font-medium text-gray-300 mb-1;
+}
+
+.checkout-form input[type="text"],
+.checkout-form input[type="email"],
+.checkout-form input[type="tel"],
+.checkout-form input[type="number"],
+.checkout-form select,
+.checkout-form textarea {
+  @apply w-full p-3 rounded-lg bg-white/5 border border-gray-700 focus:border-purple-500 focus:ring focus:ring-purple-500/20 transition-colors text-white;
+}
+
+.checkout-form input.error,
+.checkout-form select.error,
+.checkout-form textarea.error {
+  @apply border-red-500;
+}
+
+.checkout-form .error-message {
+  @apply text-red-500 text-xs mt-1;
+}
+
+.checkout-section {
+  @apply mb-8;
+}
+
+.checkout-section-title {
+  @apply text-xl font-semibold mb-4 pb-2 border-b border-gray-700;
+}
+
+/* Payment Method Card Styling */
+.payment-method-card {
+  @apply flex flex-col items-center justify-center p-4 rounded-lg border transition-all duration-300;
+  height: 100px;
+}
+
+.payment-method-card.selected {
+  @apply bg-purple-500/20 border-purple-500 shadow-lg;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.3);
+}
+
+.payment-method-card:not(.selected) {
+  @apply bg-white/5 border-gray-700 hover:bg-white/10 hover:border-purple-400/40;
+}
+
+.payment-method-icon {
+  @apply text-gray-400 mb-2 transition-all duration-300;
+}
+
+.payment-method-card.selected .payment-method-icon {
+  @apply text-purple-300;
+}
+
+.payment-method-label {
+  @apply text-sm font-medium text-gray-300 transition-all duration-300;
+}
+
+.payment-method-card.selected .payment-method-label {
+  @apply text-white;
+}
+
+/* Crypto Dropdown Styling */
+.crypto-dropdown {
+  @apply absolute z-50 mt-1 w-full md:w-auto md:min-w-[220px] rounded-lg bg-background-dark/95 border border-gray-700 shadow-xl;
+  backdrop-filter: blur(10px);
+  animation: fadeInDown 0.2s ease-out;
+}
+
+.crypto-dropdown-header {
+  @apply p-2 text-center text-sm text-gray-300 border-b border-gray-700;
+}
+
+.crypto-option {
+  @apply flex items-center w-full px-4 py-3 text-left hover:bg-white/10 transition-colors;
+}
+
+.crypto-option.selected {
+  @apply bg-purple-500/20 text-white;
+}
+
+.crypto-option:not(.selected) {
+  @apply text-gray-300;
+}
+
+.crypto-icon {
+  @apply mr-2 transition-all duration-300;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Payment Options Container */
+.payment-options-container {
+  position: relative;
+}
+
+/* Make sure the crypto dropdown appears above other elements */
+.payment-options-container .crypto-dropdown {
+  z-index: 999 !important;
+}
+
+/* Ensure buttons and select elements maintain proper height */
+.payment-options-container button,
+.payment-options-container select {
+  min-height: 48px; /* Minimum touch target size */
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-content,
+  .payment-method-card,
+  .crypto-dropdown {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .payment-method-card:hover {
+    transform: none !important;
+  }
+}

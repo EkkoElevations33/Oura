@@ -1,0 +1,1024 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap');
+
+/* Enhanced Space Background */
+.space-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 20% 20%, #2D1B69 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #1B0B3B 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #170726 0%, transparent 70%),
+    linear-gradient(to bottom, #090418, #1a0b2e);
+  animation: nebulaPulse 20s ease-in-out infinite;
+}
+
+/* Parallax Stars */
+.parallax-stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background-image: 
+    radial-gradient(1px 1px at 25px 5%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 50px 25%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 125px 20%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0)),
+    radial-gradient(1.5px 1.5px at 50px 75%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 175px 125%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0)),
+    radial-gradient(2.5px 2.5px at 200px 175%, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0));
+  background-repeat: repeat;
+  background-size: 250px 250px;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* Enhanced Starfield */
+.starfield {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  transform: translateX(-25%) translateY(-25%);
+}
+
+.starfield-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.constellation-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(45deg, transparent 95%, rgba(255,255,255,0.2) 100%),
+    linear-gradient(-45deg, transparent 95%, rgba(255,255,255,0.2) 100%),
+    linear-gradient(135deg, transparent 95%, rgba(255,255,255,0.2) 100%);
+  background-size: 300px 300px;
+  opacity: 0.3;
+  animation: constellationShift 30s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes constellationShift {
+  from { transform: translateX(0) translateY(0); }
+  to { transform: translateX(-300px) translateY(-300px); }
+}
+
+/* Enhanced Shooting Stars */
+.shooting-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: shootingStar 3s linear infinite;
+  box-shadow: 
+    0 0 3px #fff,
+    0 0 6px #fff,
+    0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translateX(0) translateY(0) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(30px ) translateY(-30px) rotate(45deg) scale(1.2);
+  }
+  20% {
+    transform: translateX(300px) translateY(-300px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(300px) translateY(-300px) rotate(45deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.rocket-trail {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: screen;
+  animation: trailFade 0.5s ease-out forwards;
+  will-change: transform, opacity;
+  box-shadow: 0 0 15px currentColor;
+}
+
+/* Stardust particles for cursor */
+.stardust-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  animation: stardustFade var(--duration, 1s) ease-out forwards;
+  will-change: transform, opacity;
+  box-shadow: 0 0 8px currentColor;
+}
+
+@keyframes stardustFade {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: var(--initial-opacity, 0.6);
+  }
+  100% {
+    transform: scale(0) translate(var(--translate-x, 10px), var(--translate-y, -10px));
+    opacity: 0;
+  }
+}
+
+@keyframes trailFade {
+  0% {
+    transform: scale(1);
+    opacity: var(--initial-opacity, 0.8);
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Metallic shine effect */
+.rocket-body, .rocket-nose, .rocket-fin {
+  animation: metallicShine 4s ease-in-out infinite;
+}
+
+@keyframes metallicShine {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+/* Space Header */
+.space-header {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 0;
+  background: linear-gradient(180deg, 
+    rgba(9, 4, 24, 0.8) 0%,
+    rgba(9, 4, 24, 0.4) 50%,
+    rgba(9, 4, 24, 0.8) 100%
+  );
+  backdrop-filter: blur(10px);
+}
+
+.cosmic-rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at top, rgba(147, 51, 234, 0.2) 0%, transparent 70%);
+  opacity: 0.5;
+  animation: raysPulse 8s ease-in-out infinite;
+}
+
+.cosmic-nebula-1 {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 10%;
+  right: 10%;
+  background: radial-gradient(ellipse, rgba(147, 51, 234, 0.2) 0%, transparent 70%);
+  filter: blur(40px);
+  opacity: 0.4;
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+
+.cosmic-nebula-2 {
+  position: absolute;
+  width: 60%;
+  height: 40%;
+  bottom: 10%;
+  left: 5%;
+  background: radial-gradient(ellipse, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+  filter: blur(50px);
+  opacity: 0.3;
+  animation: nebulaDrift 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes raysPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes nebulaDrift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(5%, 2%) rotate(5deg); }
+}
+
+.header-title {
+  font-family: 'Exo 2', 'Orbitron', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(147, 51, 234, 0.5);
+  transition: all 0.3s ease;
+}
+
+.header-title:hover {
+  transform: translateY(-5px);
+  text-shadow: 
+    0 0 20px rgba(147, 51, 234, 0.8),
+    0 0 40px rgba(147, 51, 234, 0.4);
+}
+
+/* Cosmic gradient text */
+.cosmic-gradient-text {
+  font-family: 'Exo 2', 'Orbitron', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, 
+    #c084fc 0%, 
+    #8b5cf6 25%, 
+    #6366f1 50%, 
+    #a855f7 75%, 
+    #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+/* Enhanced Button Styles */
+.cosmic-btn {
+  @apply relative overflow-hidden rounded-lg px-10 py-5 font-semibold transition-all duration-500;
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.2), 
+    rgba(79, 70, 229, 0.2),
+    rgba(147, 51, 234, 0.3)
+  );
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  font-size: 1.2rem;
+  font-family: 'Exo 2', 'Rajdhani', sans-serif;
+}
+
+.cosmic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.4),
+    rgba(79, 70, 229, 0.4),
+    rgba(147, 51, 234, 0.5)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cosmic-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.1),
+    transparent,
+    rgba(255, 255, 255, 0.1)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+  animation: buttonStardust 2s linear infinite;
+}
+
+.cosmic-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 0 30px rgba(147, 51, 234, 0.4),
+    0 0 60px rgba(147, 51, 234, 0.2);
+}
+
+.cosmic-btn:hover::before,
+.cosmic-btn:hover::after {
+  opacity: 1;
+}
+
+/* Glow effect for primary CTAs */
+.cosmic-glow {
+  box-shadow: 
+    0 0 15px rgba(147, 51, 234, 0.3),
+    0 0 30px rgba(147, 51, 234, 0.1);
+  animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 
+      0 0 15px rgba(147, 51, 234, 0.3),
+      0 0 30px rgba(147, 51, 234, 0.1);
+  }
+  100% {
+    box-shadow: 
+      0 0 20px rgba(147, 51, 234, 0.5),
+      0 0 40px rgba(147, 51, 234, 0.2),
+      0 0 60px rgba(147, 51, 234, 0.1);
+  }
+}
+
+@keyframes buttonStardust {
+  0% {
+    background-position: 0% 0%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 200% 200%;
+    opacity: 0;
+  }
+}
+
+/* Typography */
+.stardust-text {
+  opacity: 0;
+  animation: stardustReveal 1s ease-out forwards;
+}
+
+@keyframes stardustReveal {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced Card Styles */
+.nebula-card {
+  @apply relative overflow-hidden rounded-xl p-8 transition-all duration-500;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.1),
+    rgba(79, 70, 229, 0.1),
+    rgba(147, 51, 234, 0.15)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+}
+
+.nebula-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.2),
+    transparent,
+    rgba(147, 51, 234, 0.2)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nebula-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 30px rgba(147, 51, 234, 0.3),
+    0 0 60px rgba(147, 51, 234, 0.1);
+}
+
+.nebula-card:hover::before {
+  opacity: 1;
+}
+
+/* Constellation card styles */
+.constellation-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.constellation-graphic {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.constellation-card:hover .constellation-graphic {
+  opacity: 0.2;
+}
+
+.security-constellation {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    linear-gradient(90deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%),
+    linear-gradient(45deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%);
+}
+
+.network-constellation {
+  background-image: 
+    radial-gradient(1px 1px at 30px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 70px 90px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 120px 60px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 150px 120px, #ffffff, rgba(0,0,0,0)),
+    linear-gradient(120deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%),
+    linear-gradient(210deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%);
+}
+
+.analytics-constellation {
+  background-image: 
+    radial-gradient(1px 1px at 50px 50px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 100px 100px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 150px 50px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 100px 150px, #ffffff, rgba(0,0,0,0)),
+    linear-gradient(0deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%),
+    linear-gradient(90deg, rgba(255,255,255,0) 49.9%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 50.1%);
+}
+
+/* Animated icons */
+.cosmic-icon {
+  position: relative;
+  z-index: 1;
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+.cosmic-icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(147, 51, 234, 0.3);
+  filter: blur(8px);
+  z-index: 0;
+  animation: iconGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes iconGlowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rocket-trail,
+  .stardust-particle {
+    display: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .space-bg,
+  .starfield,
+  .shooting-star,
+  .rocket-trail,
+  .stardust-particle,
+  .cosmic-icon,
+  .cosmic-icon-glow,
+  .animate-float,
+  [class*='animate-[spin'] {
+    animation: none;
+  }
+  
+  .engine-flame, .engine-flame-core {
+    filter: none;
+  }
+}
+
+@keyframes nebulaPulse {
+  0%, 100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(30deg) brightness(1.2);
+  }
+}
+
+/* Font settings */
+.font-space {
+  font-family: 'Exo 2', 'Rajdhani', 'Orbitron', sans-serif;
+}
+
+/* NEW BUTTON HOVER EFFECTS */
+
+/* Hover effect 1: Cosmic Ripple */
+.cosmic-btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-btn-ripple:hover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, 
+    rgba(147, 51, 234, 0.4) 0%, 
+    rgba(147, 51, 234, 0.3) 20%, 
+    rgba(147, 51, 234, 0.2) 40%, 
+    rgba(147, 51, 234, 0.1) 60%, 
+    rgba(147, 51, 234, 0) 70%
+  );
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleEffect 1s ease-out;
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Hover effect 2: Cosmic Pulse */
+.cosmic-btn-pulse:hover {
+  animation: pulsateButton 1s ease-in-out;
+}
+
+@keyframes pulsateButton {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(147, 51, 234, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0);
+  }
+}
+
+/* Hover effect 3: Cosmic Orbit */
+.cosmic-btn-orbit {
+  position: relative;
+}
+
+.cosmic-btn-orbit::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #a855f7, #6366f1, #ec4899) border-box;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) padding-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cosmic-btn-orbit:hover::after {
+  opacity: 1;
+  animation: orbitRotate 2s linear infinite;
+}
+
+@keyframes orbitRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover effect 4: Cosmic Hover */
+.cosmic-btn-hover {
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.cosmic-btn-hover:hover {
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.4), 
+    rgba(79, 70, 229, 0.4),
+    rgba(147, 51, 234, 0.5)
+  );
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.cosmic-btn-hover:hover::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(to bottom, 
+    rgba(147, 51, 234, 0) 0%, 
+    rgba(147, 51, 234, 0.5) 100%
+  );
+  filter: blur(5px);
+  animation: hoverGlow 2s ease-in-out infinite;
+}
+
+@keyframes hoverGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Star sparkle effect for buttons with star icons */
+.cosmic-btn:hover svg {
+  animation: starSparkle 1.5s ease infinite;
+}
+
+@keyframes starSparkle {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1));
+    transform: scale(1.2) rotate(5deg);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+    transform: scale(1.1) rotate(0deg);
+  }
+  75% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1));
+    transform: scale(1.2) rotate(-5deg);
+  }
+}
+
+/* Social Proof Section Styles */
+.metric-card {
+  @apply relative overflow-hidden rounded-xl p-6 text-center transition-all duration-500;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.15),
+    rgba(79, 70, 229, 0.15),
+    rgba(147, 51, 234, 0.2)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 51, 234, 0.25);
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 30px rgba(147, 51, 234, 0.3),
+    0 0 60px rgba(147, 51, 234, 0.1);
+}
+
+.metric-value {
+  @apply text-4xl font-bold text-white mb-2;
+  text-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+}
+
+.metric-label {
+  @apply text-lg font-semibold text-purple-200 mb-1;
+}
+
+.metric-context {
+  @apply text-sm text-gray-400;
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+  @apply relative overflow-hidden rounded-xl p-6 transition-all duration-500;
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.08),
+    rgba(79, 70, 229, 0.08),
+    rgba(147, 51, 234, 0.12)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 51, 234, 0.15);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 20px rgba(147, 51, 234, 0.2),
+    0 0 40px rgba(147, 51, 234, 0.1);
+}
+
+.featured-testimonial {
+  background: linear-gradient(135deg,
+    rgba(147, 51, 234, 0.12),
+    rgba(79, 70, 229, 0.12),
+    rgba(147, 51, 234, 0.18)
+  );
+  border: 1px solid rgba(147, 51, 234, 0.25);
+  box-shadow: 
+    0 0 15px rgba(147, 51, 234, 0.2),
+    0 0 30px rgba(147, 51, 234, 0.1);
+}
+
+/* Page Transitions */
+.page-container {
+  opacity: 0;
+  animation: fadePageIn 0.5s ease-out forwards;
+}
+
+@keyframes fadePageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-loaded {
+  opacity: 1;
+}
+
+/* Headline Container */
+.headline-container {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Award Badge */
+.award-badge {
+  @apply flex items-center p-3 rounded-lg transition-all duration-300 transform hover:scale-105;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.award-icon {
+  @apply mr-3 flex-shrink-0;
+}
+
+.award-info {
+  @apply flex-grow;
+}
+
+.award-title {
+  @apply text-sm font-semibold text-white;
+}
+
+.award-year {
+  @apply text-xs text-gray-400;
+}
+
+/* Counter Animation */
+.counter-value {
+  @apply inline-block;
+  animation: countUp 0.5s ease-out;
+}
+
+@keyframes countUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Logo Carousel */
+.logo-carousel {
+  @apply py-8;
+}
+
+/* Headline Rotation Animation */
+.headline-rotation {
+  position: relative;
+  height: 3em; /* Adjust based on text size */
+  overflow: hidden;
+}
+
+.headline-item {
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.headline-item.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.headline-item.pause-animation {
+  animation-play-state: paused;
+}
+
+/* Secondary button style enhancement */
+.cosmic-btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.1), 
+    rgba(79, 70, 229, 0.1),
+    rgba(147, 51, 234, 0.15)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.cosmic-btn-secondary:hover::after {
+  opacity: 1;
+}
+
+/* Animated Rocket Logo */
+.rocket-logo-container {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-rocket {
+  position: relative;
+  z-index: 2;
+  animation: rocketHover 2s ease-in-out infinite;
+}
+
+.rocket-exhaust-flame {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 18px;
+  background: linear-gradient(to top, 
+    rgba(255, 165, 0, 0.9) 0%,
+    rgba(255, 69, 0, 0.7) 50%, 
+    rgba(255, 69, 0, 0.2) 100%);
+  border-radius: 0 0 5px 5px;
+  z-index: 1;
+  filter: blur(2px);
+  animation: flameFlicker 0.3s linear infinite alternate;
+}
+
+.rocket-logo-container:hover .animated-rocket {
+  animation: rocketTakeoff 0.5s ease-out forwards;
+}
+
+.rocket-logo-container:hover .rocket-exhaust-flame {
+  height: 25px;
+  animation: flameIntensify 0.5s ease-out forwards, flameFlicker 0.2s linear infinite alternate;
+}
+
+@keyframes rocketHover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes rocketTakeoff {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-5px); }
+}
+
+@keyframes flameFlicker {
+  0% { height: 15px; opacity: 0.8; }
+  100% { height: 18px; opacity: 1; }
+}
+
+@keyframes flameIntensify {
+  0% { height: 18px; opacity: 0.8; }
+  100% { height: 25px; opacity: 1; width: 12px; }
+}
+
+/* Make sure the pricing section is always visible and properly positioned */
+#pricing-section {
+  position: relative;
+  z-index: 20; /* Higher z-index to ensure visibility */
+  scroll-margin-top: 100px; /* Add space at the top when scrolled to */
+}
+
+/* Ensure the navbar doesn't hide content when fixed */
+body {
+  scroll-padding-top: 100px;
+}
+
+/* Style for nav items to indicate they are clickable */
+.nav-link {
+  position: relative;
+  cursor: pointer;
+  color: #d1d5db; /* text-gray-300 */
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #a855f7; /* text-purple-500 */
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #a855f7;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Add styles for each specific page for better page transitions */
+.page-home,
+.page-features,
+.page-consultation,
+.page-checkout,
+.page-confirmation,
+.page-other {
+  min-height: 100vh;
+  opacity: 0;
+  animation: fadeInPage 0.5s forwards;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fix for scroll restoration */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add scroll margins for proper scrolling with fixed navbar */
+section[id],
+div[id]:not(#root) {
+  scroll-margin-top: 80px;
+}

@@ -1,0 +1,290 @@
+/* Enhanced Button and Interactive Elements
+   Includes hover effects, focus states, and animations
+   for all interactive elements in the cosmic UI
+*/
+
+/* Base Button Styles */
+.btn {
+  @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primary Cosmic Button - Enhanced */
+.cosmic-btn {
+  @apply relative overflow-hidden rounded-lg px-8 py-4 font-semibold transition-all duration-300 flex items-center justify-center;
+  background: linear-gradient(135deg,
+    rgba(184, 41, 247, 0.3),
+    rgba(79, 70, 229, 0.3),
+    rgba(184, 41, 247, 0.4)
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+
+  /* Enhanced border styling */
+  border: 1px solid rgba(184, 41, 247, 0.4);
+  
+  /* Base shadow and glow */
+  box-shadow:
+    0 0 15px rgba(184, 41, 247, 0.5),
+    0 0 30px rgba(184, 41, 247, 0.2),
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  
+  /* Text styling */
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.cosmic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(184, 41, 247, 0.4),
+    rgba(79, 70, 229, 0.4),
+    rgba(184, 41, 247, 0.5)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.cosmic-btn:hover::before {
+  opacity: 1;
+}
+
+.cosmic-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 30px rgba(184, 41, 247, 0.6),
+    0 0 60px rgba(184, 41, 247, 0.3);
+}
+
+.cosmic-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Secondary Cosmic Button */
+.cosmic-btn-secondary {
+  @apply px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center relative overflow-hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(184, 41, 247, 0.2);
+  color: white;
+}
+
+.cosmic-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(184, 41, 247, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(184, 41, 247, 0.5);
+}
+
+.cosmic-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Tertiary/Link Button */
+.cosmic-btn-link {
+  @apply px-0 py-1 text-[#B829F7] font-medium flex items-center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cosmic-btn-link:hover {
+  color: white;
+  border-bottom-color: rgba(184, 41, 247, 0.5);
+}
+
+/* Glow effect for special CTAs */
+.cosmic-glow {
+  box-shadow: 
+    0 0 15px rgba(184, 41, 247, 0.5),
+    0 0 30px rgba(184, 41, 247, 0.2);
+  animation: neonGlowPulse 3s infinite alternate;
+}
+
+@keyframes neonGlowPulse {
+  0% {
+    box-shadow: 
+      0 0 15px rgba(184, 41, 247, 0.5),
+      0 0 30px rgba(184, 41, 247, 0.2);
+  }
+  100% {
+    box-shadow: 
+      0 0 20px rgba(184, 41, 247, 0.7),
+      0 0 40px rgba(184, 41, 247, 0.4),
+      0 0 60px rgba(184, 41, 247, 0.2);
+  }
+}
+
+/* Button Hover Effects */
+.cosmic-btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-btn-ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, 
+    rgba(147, 51, 234, 0.4) 0%, 
+    rgba(147, 51, 234, 0.3) 20%, 
+    rgba(147, 51, 234, 0.2) 40%, 
+    rgba(147, 51, 234, 0.1) 60%, 
+    rgba(147, 51, 234, 0) 70%
+  );
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  z-index: -1;
+}
+
+.cosmic-btn-ripple:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.cosmic-btn-pulse:hover {
+  animation: pulsateButton 1s ease-in-out;
+}
+
+@keyframes pulsateButton {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(147, 51, 234, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0);
+  }
+}
+
+.cosmic-btn-orbit {
+  position: relative;
+}
+
+.cosmic-btn-orbit::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #a855f7, #6366f1, #ec4899) border-box;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) padding-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cosmic-btn-orbit:hover::after {
+  opacity: 1;
+  animation: orbitRotate 2s linear infinite;
+}
+
+@keyframes orbitRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.cosmic-btn-hover {
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.cosmic-btn-hover:hover {
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.4), 
+    rgba(79, 70, 229, 0.4),
+    rgba(147, 51, 234, 0.5)
+  );
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.cosmic-btn-hover:hover::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(to bottom, 
+    rgba(147, 51, 234, 0) 0%, 
+    rgba(147, 51, 234, 0.5) 100%
+  );
+  filter: blur(5px);
+  animation: hoverGlow 2s ease-in-out infinite;
+}
+
+@keyframes hoverGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Star sparkle effect for buttons with star icons */
+.cosmic-btn:hover svg {
+  animation: starSparkle 1.5s ease infinite;
+}
+
+@keyframes starSparkle {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1));
+    transform: scale(1.2) rotate(5deg);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+    transform: scale(1.1) rotate(0deg);
+  }
+  75% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1));
+    transform: scale(1.2) rotate(-5deg);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-btn,
+  .cosmic-btn-secondary,
+  .cosmic-glow,
+  .cosmic-btn-ripple::before,
+  .cosmic-btn-pulse:hover,
+  .cosmic-btn-orbit::after,
+  .cosmic-btn-hover::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Focus states for keyboard navigation */
+.cosmic-btn:focus-visible,
+.cosmic-btn-secondary:focus-visible,
+.cosmic-btn-link:focus-visible {
+  outline: 2px solid rgba(147, 51, 234, 0.8);
+  outline-offset: 2px;
+}

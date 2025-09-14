@@ -1,0 +1,218 @@
+/* Enhanced Button Effects */
+
+/* Purchase Button Styling */
+.purchase-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.purchase-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(107, 76, 230, 0.4) !important;
+}
+
+.purchase-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(107, 76, 230, 0.4) !important;
+}
+
+/* Loading border animation */
+.loading-border {
+  background: linear-gradient(90deg, #6B4CE6, #8A6FFF, #A78BFA, #6B4CE6);
+  background-size: 400% 100%;
+  animation: gradient-shift 1.5s linear infinite;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
+}
+
+/* Button states */
+.purchase-button.loading {
+  cursor: not-allowed;
+  box-shadow: 0 0 20px rgba(138, 111, 255, 0.6) !important;
+}
+
+.purchase-button.success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(10, 165, 115, 0.9)) !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.6) !important;
+}
+
+.purchase-button.error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9)) !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6) !important;
+}
+
+/* Touch target size */
+.purchase-button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+
+/* Accessibility - focus states */
+.purchase-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Progressive enhancement - style for browsers that don't support newer features */
+@supports not (backdrop-filter: blur(8px)) {
+  .purchase-button {
+    background: rgba(107, 76, 230, 0.95) !important;
+  }
+  
+  .purchase-button.success {
+    background: rgba(16, 185, 129, 0.95) !important;
+  }
+  
+  .purchase-button.error {
+    background: rgba(239, 68, 68, 0.95) !important;
+  }
+}
+
+/* Interactive Phone Button */
+.interactive-phone-btn {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  overflow: hidden;
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.interactive-phone-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(138, 111, 255, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  transform: scale(0.5);
+}
+
+.interactive-phone-btn:hover::after,
+.interactive-phone-btn:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.interactive-phone-btn:active::after {
+  opacity: 0.6;
+  transform: scale(0.95);
+}
+
+/* Touch animation */
+@media (hover: none) {
+  .interactive-phone-btn.touched::after {
+    opacity: 1;
+    transform: scale(1);
+    animation: touch-ripple 0.6s ease-out;
+  }
+}
+
+@keyframes touch-ripple {
+  0% { 
+    transform: scale(0.5); 
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(1.2); 
+    opacity: 0;
+  }
+}
+
+/* Loading states */
+.btn-loading {
+  position: relative;
+}
+
+.btn-loading .loading-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  z-index: 10;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .loading-border,
+  .purchase-button:hover,
+  .purchase-button:active,
+  .interactive-phone-btn::after,
+  .interactive-phone-btn:hover::after,
+  .interactive-phone-btn:active::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Phone button floating styles */
+.phone-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 50;
+}
+
+.phone-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6B4CE6, #8A6FFF);
+  display: flex;
+  align-items: center;
+  justify-center: center;
+  box-shadow: 0 4px 10px rgba(107, 76, 230, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phone-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(107, 76, 230, 0.5);
+}
+
+.phone-button:active {
+  transform: scale(0.95);
+}
+
+/* Adaptive sizing for larger screens */
+@media (min-width: 768px) {
+  .phone-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Fluid typography for buttons */
+.fluid-text {
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+}
+
+/* Enhanced focus states for accessibility */
+:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}

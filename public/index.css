@@ -1,0 +1,136 @@
+/* Typography animations for Aaron Jimenez */
+@keyframes letterSpacingReveal {
+  from {
+    letter-spacing: 1px;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: normal;
+    opacity: 1;
+  }
+}
+
+@keyframes nameReveal {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mission statement animations */
+@keyframes underlineReveal {
+  from {
+    width: 0;
+    left: 0;
+  }
+  to {
+    width: 100%;
+    left: 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Typography classes */
+.text-name-animated {
+  animation: nameReveal 0.8s ease-out forwards, letterSpacingReveal 0.4s ease-out forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: rgba(42, 42, 42, 0.9);
+}
+
+.text-name-animated.loaded {
+  color: rgba(42, 42, 42, 1);
+}
+
+.mission-heading {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.mission-heading:hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--primary-brand-color, #9333EA);
+  animation: underlineReveal 0.3s ease-in-out forwards;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary-brand-color, #9333EA), var(--secondary-brand-color, #4F46E5));
+  background-size: 200% 100%;
+  animation: gradientShift 4s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Performance and accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .text-name-animated,
+  .mission-heading::after,
+  .gradient-text {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .text-name-animated {
+    opacity: 1;
+  }
+}
+
+/* Ensure animations only play when fonts are loaded */
+.fonts-loaded .text-name-animated,
+.fonts-loaded .gradient-text {
+  animation-play-state: running;
+}
+
+/* Ensure animations work across browsers */
+@supports (-webkit-text-fill-color: transparent) or (text-fill-color: transparent) {
+  .gradient-text {
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+  }
+}
+
+/* For older browsers */
+@supports not (background-clip: text) {
+  .gradient-text {
+    color: var(--primary-brand-color, #9333EA);
+  }
+}
+
+/* Font loading script helper class */
+.fonts-loading {
+  visibility: hidden;
+}
+
+.fonts-loaded {
+  visibility: visible;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

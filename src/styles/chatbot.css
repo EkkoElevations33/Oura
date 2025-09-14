@@ -1,0 +1,265 @@
+/* Chatbot Styling */
+
+/* Custom scrollbar for messages container */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.3);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.5);
+}
+
+/* Typing indicator animation */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  height: 12px;
+}
+
+.typing-indicator span {
+  height: 6px;
+  width: 6px;
+  margin: 0 1px;
+  background-color: rgba(147, 51, 234, 0.7);
+  border-radius: 50%;
+  display: inline-block;
+  opacity: 0.7;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation: typing 1.5s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation: typing 1.5s infinite ease-in-out 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation: typing 1.5s infinite ease-in-out 0.4s;
+}
+
+@keyframes typing {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 0.7;
+  }
+}
+
+/* Markdown styling in a compact form */
+.markdown-content ul {
+  list-style-type: disc;
+  padding-left: 1rem;
+  margin: 0.3rem 0;
+}
+
+.markdown-content ol {
+  list-style-type: decimal;
+  padding-left: 1rem;
+  margin: 0.3rem 0;
+}
+
+.markdown-content a {
+  color: #a78bfa;
+  text-decoration: underline;
+}
+
+.markdown-content code {
+  font-family: monospace;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.05rem 0.2rem;
+  border-radius: 0.2rem;
+  font-size: 0.85em;
+}
+
+.markdown-content pre {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.3rem;
+  border-radius: 0.2rem;
+  overflow-x: auto;
+  margin: 0.3rem 0;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 2px solid #a78bfa;
+  padding-left: 0.5rem;
+  margin: 0.3rem 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.3rem 0;
+  font-size: 0.85em;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.3rem;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+/* Chat message animations */
+@keyframes message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-message-enter {
+  animation: message-fade-in 0.3s ease-out forwards;
+}
+
+/* Chatbot Button Entrance Animation */
+.chatbot-button-entrance {
+  animation: chatbot-bounce-in 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes chatbot-bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.05);
+  }
+  70% {
+    transform: translateY(3px) scale(0.95);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chatbot Button Float Animation */
+.chatbot-button-float {
+  animation: chatbot-float 4s ease-in-out infinite;
+}
+
+@keyframes chatbot-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Full-screen mobile chatbox */
+@media (max-width: 767px) {
+  /* Ensure the chatbox takes up the full screen on mobile */
+  .chatbox-mobile-fullscreen {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  
+  /* Header stays at the top */
+  .chatbox-header {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  /* Message area grows to fill available space */
+  .chatbox-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Input area stays at the bottom */
+  .chatbox-input {
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background-color: rgba(9, 4, 24, 0.95);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  
+  /* Add safe area insets support for notched devices */
+  .chatbox-mobile-fullscreen {
+    padding-top: env(safe-area-inset-top, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+  
+  /* Ensure message bubbles don't get too wide on mobile */
+  .chatbox-message {
+    max-width: 85% !important;
+  }
+  
+  /* Adjust chat toggle button position for better reachability */
+  .chat-toggle-button {
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Custom text size for even smaller text */
+.text-xxs {
+  font-size: 0.65rem !important;
+  line-height: 1rem !important;
+}
+
+/* Reduced motion preference support */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-button-entrance,
+  .chatbot-button-float,
+  .typing-indicator span {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}

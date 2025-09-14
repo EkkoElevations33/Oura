@@ -1,0 +1,119 @@
+/* Button Stack Styles */
+
+.button-stack {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+}
+
+.button-stack-item {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Base glow effect */
+.button-stack-item::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: inherit;
+  border-radius: inherit;
+  filter: blur(8px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover effects */
+.button-stack:hover .button-stack-item {
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    0 0 15px rgba(147, 51, 234, 0.3);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.button-stack:hover .button-stack-item::before {
+  opacity: 0.5;
+}
+
+/* Click effects */
+.button-stack.clicked .button-stack-item {
+  animation: fanOut 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    0 0 25px rgba(147, 51, 234, 0.5);
+}
+
+.button-stack.clicked .button-stack-item::before {
+  opacity: 0.8;
+}
+
+@keyframes fanOut {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(var(--fan-offset-y)) translateX(var(--fan-offset-x)) rotate(var(--fan-rotation));
+  }
+}
+
+/* Color pulse on click */
+.button-stack.clicked .button-stack-item {
+  animation: colorPulse 0.5s ease;
+}
+
+@keyframes colorPulse {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(45deg) brightness(1.2); }
+  100% { filter: hue-rotate(0deg) brightness(1); }
+}
+
+/* Button content animation */
+.button-stack.clicked .button-stack-content {
+  animation: buttonContent 0.3s ease;
+}
+
+@keyframes buttonContent {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Accessibility */
+.button-stack:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .button-stack {
+    transform: scale(0.9);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .button-stack .button-stack-item,
+  .button-stack:hover .button-stack-item,
+  .button-stack.clicked .button-stack-item {
+    transition: none;
+    animation: none;
+    transform: none !important;
+  }
+  
+  .button-stack-item:first-child {
+    opacity: 1 !important;
+  }
+  
+  .button-stack-item:not(:first-child) {
+    opacity: 0 !important;
+  }
+}

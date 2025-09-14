@@ -1,0 +1,118 @@
+/* Enhanced Shooting Stars Animation */
+
+@keyframes shooting-star {
+  0% {
+    transform: translateX(0) scale(0.3);
+    opacity: 0;
+  }
+  5% {
+    opacity: var(--star-opacity, 1);
+    transform: translateX(15px) scale(1);
+  }
+  80% {
+    opacity: var(--star-opacity, 1);
+    transform: translateX(calc(100vw + 200px)) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100vw + 200px)) scale(0.3);
+  }
+}
+
+@keyframes shooting-particle {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(100px);
+    opacity: 0;
+  }
+}
+
+@keyframes star-dust {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  20% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  80% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+.shooting-star-container {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shooting-star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  z-index: 1;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.shooting-star-trail {
+  position: absolute;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), transparent);
+  transform-origin: left center;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.shooting-star-particle {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.shooting-star-dust {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Performance optimizations */
+.shooting-star,
+.shooting-star-trail,
+.shooting-star-particle,
+.shooting-star-dust {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  contain: layout style size;
+}
+
+/* Subtle shadow to add depth */
+.shooting-star {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star,
+  .shooting-star-trail,
+  .shooting-star-particle,
+  .shooting-star-dust {
+    animation: none !important;
+  }
+}

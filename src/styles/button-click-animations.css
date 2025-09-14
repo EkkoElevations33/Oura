@@ -1,0 +1,151 @@
+/* Button Click Animations
+   Adds engaging animations to CTA buttons across the website
+*/
+
+/* Base ripple effect container styles */
+.btn-ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 0;
+  animation: ripple-animation 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Animation for the ripple effect */
+@keyframes ripple-animation {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Quick scale animation for buttons on click */
+.btn-pressed {
+  transform: scale(0.97) !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Make sure all interactive elements have correct positioning for ripple */
+.cosmic-btn, 
+.cosmic-btn-secondary, 
+[role="button"],
+.btn,
+a.celestial-cta,
+.primary-cta,
+.interactive-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Create a consistent active state for all CTA buttons */
+.cosmic-btn:active, 
+.cosmic-btn-secondary:active,
+.btn:active,
+.primary-cta:active,
+[role="button"]:active,
+a.celestial-cta:active,
+.interactive-btn:active {
+  transform: scale(0.97);
+}
+
+/* Target specific button types with additional effects */
+
+/* Primary cosmic buttons get a flash of light on click */
+.cosmic-btn:active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+  z-index: 0;
+  animation: flash-animation 0.3s ease-out forwards;
+}
+
+@keyframes flash-animation {
+  0% { opacity: 0.3; }
+  40% { opacity: 0.2; }
+  100% { opacity: 0; }
+}
+
+/* Additional hover effects for consistent UX */
+.cosmic-btn:hover,
+.primary-cta:hover,
+.celestial-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Ensure text remains visible during animations */
+.cosmic-btn > *,
+.cosmic-btn-secondary > *,
+.btn > *,
+[role="button"] > *,
+.primary-cta > *,
+.celestial-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhance focus styles for keyboard users */
+.cosmic-btn:focus-visible,
+.cosmic-btn-secondary:focus-visible,
+.btn:focus-visible,
+[role="button"]:focus-visible,
+.primary-cta:focus-visible,
+.celestial-cta:focus-visible,
+.interactive-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Ensure proper cursor styles */
+.cosmic-btn,
+.cosmic-btn-secondary,
+.btn,
+[role="button"],
+.primary-cta,
+.celestial-cta,
+.interactive-btn {
+  cursor: pointer;
+}
+
+/* Enhanced mobile touch feedback */
+@media (hover: none) {
+  .btn-ripple-effect {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+  
+  .cosmic-btn:active,
+  .cosmic-btn-secondary:active,
+  .btn:active,
+  [role="button"]:active {
+    transform: scale(0.95);
+    transition: transform 0.2s;
+  }
+}
+
+/* Reduced motion preference compatibility */
+@media (prefers-reduced-motion: reduce) {
+  .btn-ripple-effect {
+    animation-duration: 0.1s;
+  }
+
+  .btn-pressed {
+    transform: none !important;
+    transition: none !important;
+  }
+  
+  .cosmic-btn:active,
+  .cosmic-btn-secondary:active,
+  .btn:active,
+  [role="button"]:active {
+    transform: none;
+  }
+  
+  .cosmic-btn:active::after {
+    animation: none;
+    opacity: 0.2;
+  }
+}

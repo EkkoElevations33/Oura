@@ -1,0 +1,225 @@
+/* Button Glitch Animation Effect 
+   Creates a digital distortion effect on click
+   Includes color shifts, displacement, and visual noise
+*/
+
+/* Container for holding the glitch layers */
+.btn-glitch-active {
+  position: relative;
+  overflow: hidden;
+  /* Ensure the effect doesn't affect button functionality */
+  pointer-events: auto;
+}
+
+/* Base glitch layer styling */
+.btn-glitch-active::before,
+.btn-glitch-active::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: inherit;
+  border-radius: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: inherit;
+  padding: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  color: inherit;
+}
+
+/* Create the RGB shift layers */
+.btn-glitch-active::before {
+  animation: glitch-animation-1 0.4s cubic-bezier(.25, .46, .45, .94) both;
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 0 35%);
+  transform: translate(-4px, 0);
+  background-blend-mode: screen;
+  background-color: rgba(255, 0, 255, 0.2); /* Magenta tint */
+  z-index: 1;
+}
+
+.btn-glitch-active::after {
+  animation: glitch-animation-2 0.4s cubic-bezier(.25, .46, .45, .94) reverse both;
+  clip-path: polygon(0 65%, 100% 35%, 100% 100%, 0 100%);
+  transform: translate(4px, 0);
+  background-blend-mode: screen;
+  background-color: rgba(0, 255, 255, 0.2); /* Cyan tint */
+  z-index: 2;
+}
+
+/* Main button content - add relative positioning to stay on top */
+.btn-glitch-active > span {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  filter: none !important; /* Ensure text remains readable */
+  will-change: transform;
+  animation: text-glitch 0.3s ease forwards;
+}
+
+/* Keyframes for glitch animations */
+@keyframes glitch-animation-1 {
+  0% {
+    transform: translate(0);
+    opacity: 0.8;
+  }
+  20% {
+    transform: translate(-5px, 5px);
+    opacity: 0.9;
+  }
+  40% {
+    transform: translate(-5px, -5px);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(5px, 5px);
+    opacity: 0.9;
+  }
+  80% {
+    transform: translate(5px, -5px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-animation-2 {
+  0% {
+    transform: translate(0);
+    opacity: 0.8;
+  }
+  20% {
+    transform: translate(5px, -5px);
+    opacity: 0.9;
+  }
+  40% {
+    transform: translate(5px, 5px);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(-5px, -5px);
+    opacity: 0.9;
+  }
+  80% {
+    transform: translate(-5px, 5px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes text-glitch {
+  0% {
+    transform: translate(0);
+    filter: none;
+  }
+  10% {
+    transform: translate(-2px, 0);
+    filter: brightness(1.5);
+  }
+  20% {
+    transform: translate(2px, 0);
+    filter: brightness(0.9);
+  }
+  30% {
+    transform: translate(-2px, 2px);
+    filter: brightness(1.5);
+  }
+  40% {
+    transform: translate(2px, -2px);
+    filter: brightness(0.9);
+  }
+  50% {
+    transform: translate(-1px, -1px);
+    filter: brightness(1.2);
+  }
+  60% {
+    transform: translate(1px, 1px);
+    filter: brightness(0.8);
+  }
+  70% {
+    transform: translate(0, 1px);
+    filter: brightness(1.1);
+  }
+  80% {
+    transform: translate(1px, 0);
+    filter: brightness(0.9);
+  }
+  90% {
+    transform: translate(-1px, 0);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: translate(0);
+    filter: none;
+  }
+}
+
+/* Ensure animation doesn't affect layout */
+.btn-glitch-activating * {
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Focus state styling - ensure accessibility */
+.btn-glitch-active:focus {
+  outline: none;
+}
+
+.btn-glitch-active:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.5);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .btn-glitch-active::before,
+  .btn-glitch-active::after,
+  .btn-glitch-active > span {
+    animation-duration: 0.1s !important;
+  }
+}
+
+/* Additional cosmic style enhancements during glitch */
+.cosmic-btn.btn-glitch-active {
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.5),
+              0 0 30px rgba(147, 51, 234, 0.3);
+}
+
+.cosmic-btn-secondary.btn-glitch-active {
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.4);
+}
+
+/* Ensure glitch effect doesn't affect specific button types */
+[disabled].btn-glitch-active::before,
+[disabled].btn-glitch-active::after {
+  display: none;
+}
+
+/* Fix for specific browser issues */
+@supports (-ms-ime-align: auto) {
+  /* Edge specific fixes */
+  .btn-glitch-active::before,
+  .btn-glitch-active::after {
+    animation-duration: 0.3s;
+  }
+}
+
+@-moz-document url-prefix() {
+  /* Firefox specific fixes */
+  .btn-glitch-active::before,
+  .btn-glitch-active::after {
+    background-blend-mode: normal;
+  }
+}

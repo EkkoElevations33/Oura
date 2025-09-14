@@ -1,0 +1,142 @@
+/* Neural Advantage Button Stardust Effect */
+.neural-button-stardust {
+  position: relative;
+  overflow: hidden !important;
+  min-height: 44px; /* Ensuring good touch target size */
+  min-width: 180px;
+}
+
+.neural-button-stardust::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #B829F7, #6B4CE6, #9333EA);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.neural-button-stardust:hover::before {
+  opacity: 1;
+  animation: neural-pulse 2s infinite;
+}
+
+/* Particle container */
+.stardust-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Particle styling */
+.stardust-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+  background: white;
+  box-shadow: 0 0 10px 2px rgba(184, 41, 247, 0.8);
+  opacity: 0;
+}
+
+/* Style the submit button to match neural button */
+.neural-submit-button {
+  background: linear-gradient(135deg, #B829F7, #6B4CE6, #9333EA);
+  background-size: 200% 100%;
+  animation: neural-shine 3s linear infinite;
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.neural-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(184, 41, 247, 0.6);
+}
+
+/* Keyframes */
+@keyframes neural-pulse {
+  0%, 100% { transform: scale(1.01); opacity: 0.8; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+
+@keyframes neural-float {
+  0% { 
+    transform: translate(var(--x, 0), var(--y, 0)) scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(var(--end-x, 0), var(--end-y, 0)) scale(0); 
+    opacity: 0; 
+  }
+}
+
+@keyframes neural-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Magnetic effect */
+.neural-magnetic {
+  transform-style: preserve-3d;
+  transform: perspective(800px);
+  transition: transform 0.2s;
+}
+
+/* Text shimmer effect */
+.text-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.8), 
+    rgba(214, 170, 255, 0.8), 
+    rgba(184, 41, 247, 0.8), 
+    rgba(214, 170, 255, 0.8),
+    rgba(255, 255, 255, 0.8));
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neural-shine 3s linear infinite;
+}
+
+/* 3D button effect */
+.neural-3d {
+  transition: transform 0.2s;
+}
+
+.neural-3d:hover {
+  transform: translateY(-4px);
+}
+
+.neural-3d:active {
+  transform: translateY(-2px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .neural-button-stardust::before,
+  .stardust-particle,
+  .text-shimmer {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .neural-magnetic,
+  .neural-3d:hover,
+  .neural-3d:active {
+    transform: none !important;
+  }
+}
+
+/* Service type dropdown enhancement for better mobile display */
+select[name="serviceType"] {
+  font-size: 1rem;
+  line-height: 1.5;
+  height: 56px;
+}
+
+select[name="serviceType"] option {
+  padding: 12px;
+}

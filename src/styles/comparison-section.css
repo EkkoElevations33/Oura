@@ -1,0 +1,350 @@
+/* Enhanced Competitive Comparison Styling */
+
+/* Main section container styling */
+#comparison {
+  position: relative;
+  padding: 4rem 2rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(to bottom, rgba(25, 15, 40, 0.9), rgba(15, 10, 30, 0.95));
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(147, 51, 234, 0.15);
+  transition: all 0.3s ease;
+}
+
+/* Background elements */
+#comparison::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 49px, rgba(147, 51, 234, 0.05) 50px, transparent 51px),
+    linear-gradient(rgba(147, 51, 234, 0.05) 1px, transparent 2px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.4;
+  animation: gridShift 20s linear infinite;
+}
+
+@keyframes gridShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* Section header styling */
+#comparison h2 {
+  font-size: 2.75rem;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.025em;
+  filter: drop-shadow(0 2px 4px rgba(147, 51, 234, 0.3));
+  transition: transform 0.3s ease;
+}
+
+#comparison h2:hover {
+  transform: translateY(-2px);
+}
+
+/* Description text styling */
+#comparison > div > p {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Table container styling */
+#comparison .overflow-x-auto {
+  border-radius: 0.75rem;
+  background: rgba(15, 10, 30, 0.5);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  transition: all 0.3s ease;
+}
+
+#comparison .overflow-x-auto:hover {
+  box-shadow: 0 6px 25px rgba(147, 51, 234, 0.2);
+}
+
+/* Table styling */
+#comparison table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+#comparison th {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  border-bottom: 1px solid rgba(147, 51, 234, 0.2);
+  transition: all 0.3s ease;
+}
+
+#comparison th:first-child {
+  text-align: left;
+  border-right: 1px solid rgba(147, 51, 234, 0.1);
+}
+
+/* Enhanced header styling */
+#comparison th:nth-child(2) {
+  background: linear-gradient(to bottom, rgba(147, 51, 234, 0.15), rgba(147, 51, 234, 0.05));
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.1);
+  position: relative;
+}
+
+/* Glowing accent */
+#comparison th:nth-child(2)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(147, 51, 234, 0.7), transparent);
+}
+
+/* Header text styling */
+#comparison th:nth-child(2) div:first-child {
+  font-size: 1.25rem;
+  background: linear-gradient(to right, #e9d5ff, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+/* Star rating styling */
+#comparison th:nth-child(2) div.flex {
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+#comparison th:nth-child(2) svg {
+  filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.5));
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+#comparison th:nth-child(2):hover svg {
+  animation: starPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+/* Feature category rows */
+#comparison tr.bg-purple-900\/20 {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.15), rgba(147, 51, 234, 0.05));
+  transition: background 0.3s ease;
+}
+
+#comparison tr.bg-purple-900\/20:hover {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.2), rgba(147, 51, 234, 0.1));
+}
+
+#comparison tr.bg-purple-900\/20 td {
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(216, 180, 254, 0.9);
+  font-size: 0.9rem;
+}
+
+/* Feature rows */
+#comparison tr:not(.bg-purple-900\/20) {
+  transition: background 0.3s ease;
+}
+
+#comparison tr:not(.bg-purple-900\/20):hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Feature row cells */
+#comparison tr:not(.bg-purple-900\/20) td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(147, 51, 234, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Feature name column */
+#comparison tr:not(.bg-purple-900\/20) td:first-child {
+  font-weight: 500;
+}
+
+/* Highlighted features */
+#comparison tr.bg-purple-500\/5 {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.08), rgba(147, 51, 234, 0.04));
+}
+
+#comparison tr.bg-purple-500\/5:hover {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.12), rgba(147, 51, 234, 0.06));
+}
+
+/* Strategic advantage tag */
+#comparison span.bg-purple-500\/20 {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(147, 51, 234, 0.1));
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgb(216, 180, 254);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+#comparison span.bg-purple-500\/20:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(147, 51, 234, 0.2);
+}
+
+/* Show more button */
+#comparison div.mt-6.text-center button {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.2), rgba(79, 70, 229, 0.2));
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#comparison div.mt-6.text-center button:hover {
+  background: linear-gradient(to right, rgba(147, 51, 234, 0.3), rgba(79, 70, 229, 0.3));
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(147, 51, 234, 0.2);
+}
+
+/* Button shine effect */
+#comparison div.mt-6.text-center button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(30deg);
+  transition: transform 0.75s;
+}
+
+#comparison div.mt-6.text-center button:hover::after {
+  transform: rotate(30deg) translate(50%, 50%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  #comparison {
+    padding: 3rem 1rem;
+  }
+  
+  #comparison h2 {
+    font-size: 2.25rem;
+  }
+  
+  #comparison > div > p {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #comparison {
+    padding: 2.5rem 1rem;
+  }
+  
+  #comparison h2 {
+    font-size: 1.875rem;
+  }
+  
+  #comparison > div > p {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+  
+  /* Ensure mobile scrollability */
+  #comparison .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Animation for checkmarks */
+#comparison svg.text-green-400 {
+  transition: all 0.3s ease;
+}
+
+#comparison tr:hover svg.text-green-400 {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 3px rgba(74, 222, 128, 0.5));
+}
+
+/* Animation for X marks */
+#comparison svg.text-gray-500 {
+  transition: all 0.3s ease;
+}
+
+#comparison tr:hover svg.text-gray-500 {
+  transform: rotate(10deg);
+}
+
+/* Subtle cell animations on hover */
+#comparison td {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#comparison tr:hover td:nth-child(2) {
+  transform: translateX(-2px);
+}
+
+#comparison tr:hover td:nth-child(3) {
+  transform: translateX(2px);
+}
+
+/* Adaptive dark mode */
+@media (prefers-color-scheme: dark) {
+  #comparison {
+    background: linear-gradient(to bottom, rgba(20, 10, 35, 0.95), rgba(10, 5, 20, 0.98));
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #comparison,
+  #comparison::before,
+  #comparison div.mt-6.text-center button::after,
+  #comparison th:nth-child(2):hover svg,
+  #comparison tr:hover svg.text-green-400,
+  #comparison tr:hover svg.text-gray-500 {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

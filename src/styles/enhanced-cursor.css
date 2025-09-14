@@ -1,0 +1,371 @@
+/* ================================
+   ENHANCED CUSTOM CURSOR SYSTEM
+   ================================ */
+
+/* Hide default cursor globally when custom cursor is active */
+.enhanced-cursor-system ~ * {
+  cursor: none !important;
+}
+
+/* Base cursor styles */
+.enhanced-cursor {
+  border-radius: 50%;
+  backdrop-filter: blur(2px);
+  will-change: transform, opacity;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Cursor core - the main visible part */
+.cursor-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(99, 102, 241, 0.6),
+    0 0 30px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Cursor glow effect */
+.cursor-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+/* ================================
+   HOVER STATE VARIATIONS
+   ================================ */
+
+/* Default state */
+.enhanced-cursor-default .cursor-core {
+  width: 8px;
+  height: 8px;
+  background: white;
+}
+
+.enhanced-cursor-default .cursor-glow {
+  opacity: 0.2;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Link hover state */
+.enhanced-cursor-link {
+  transform: translate(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%)) scale(1.5) !important;
+  mix-blend-mode: difference;
+}
+
+.enhanced-cursor-link .cursor-core {
+  width: 12px;
+  height: 12px;
+  background: #6366F1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.enhanced-cursor-link .cursor-glow {
+  opacity: 0.5;
+  transform: translate(-50%, -50%) scale(1.5);
+  background: #6366F1;
+}
+
+/* Link arrow indicator */
+.cursor-link-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: white;
+  font-weight: bold;
+  opacity: 0;
+  animation: linkArrowPulse 1s infinite;
+}
+
+@keyframes linkArrowPulse {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Button hover state */
+.enhanced-cursor-button {
+  transform: translate(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%)) scale(1.3) !important;
+}
+
+.enhanced-cursor-button .cursor-core {
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(135deg, #8B5CF6, #6366F1);
+  box-shadow: 
+    0 0 15px rgba(139, 92, 246, 0.8),
+    0 0 25px rgba(99, 102, 241, 0.6);
+}
+
+.enhanced-cursor-button .cursor-glow {
+  opacity: 0.4;
+  transform: translate(-50%, -50%) scale(1.8);
+  background: linear-gradient(135deg, #8B5CF6, #6366F1);
+  animation: buttonGlowPulse 2s infinite;
+}
+
+@keyframes buttonGlowPulse {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: translate(-50%, -50%) scale(1.8); 
+  }
+  50% { 
+    opacity: 0.6; 
+    transform: translate(-50%, -50%) scale(2.2); 
+  }
+}
+
+/* Button ripple effect */
+.cursor-button-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.button-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(139, 92, 246, 0.6);
+  border-radius: 50%;
+  animation: buttonRipple 1.5s infinite;
+}
+
+@keyframes buttonRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Image hover state */
+.enhanced-cursor-image {
+  transform: translate(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%)) scale(0.7) !important;
+}
+
+.enhanced-cursor-image .cursor-core {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(45deg, #F59E0B, #EF4444);
+  border: 2px solid white;
+}
+
+.enhanced-cursor-image .cursor-glow {
+  opacity: 0.3;
+  background: linear-gradient(45deg, #F59E0B, #EF4444);
+}
+
+/* Text input hover state */
+.enhanced-cursor-text {
+  transform: translate(calc(var(--x, 0) * 1px - 25%), calc(var(--y, 0) * 1px - 50%)) !important;
+}
+
+.enhanced-cursor-text .cursor-core {
+  width: 2px;
+  height: 20px;
+  background: #6366F1;
+  border-radius: 1px;
+  animation: textCursorBlink 1s infinite;
+}
+
+.enhanced-cursor-text .cursor-glow {
+  width: 6px;
+  height: 24px;
+  background: #6366F1;
+  opacity: 0.2;
+  filter: blur(4px);
+}
+
+@keyframes textCursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* ================================
+   TRAIL PARTICLES
+   ================================ */
+
+.cursor-trail-particle {
+  border-radius: 50%;
+  will-change: transform, opacity;
+  transition: opacity 0.1s ease-out;
+  backdrop-filter: blur(1px);
+}
+
+/* ================================
+   CLICK EFFECTS
+   ================================ */
+
+.cursor-click-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(99, 102, 241, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%) scale(0);
+  animation: clickRipple 0.6s ease-out forwards;
+}
+
+@keyframes clickRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* ================================
+   PERFORMANCE OPTIMIZATIONS
+   ================================ */
+
+.enhanced-cursor,
+.cursor-trail-particle,
+.cursor-click-effect {
+  /* GPU acceleration */
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  
+  /* Layout containment */
+  contain: layout style size;
+}
+
+/* ================================
+   ACCESSIBILITY & REDUCED MOTION
+   ================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .enhanced-cursor,
+  .cursor-trail-particle,
+  .cursor-glow,
+  .button-ripple,
+  .link-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .enhanced-cursor-link,
+  .enhanced-cursor-button,
+  .enhanced-cursor-image,
+  .enhanced-cursor-text {
+    transform: translate(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%)) !important;
+  }
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+@media (max-width: 768px) {
+  .enhanced-cursor-system {
+    display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .enhanced-cursor-system {
+    display: none !important;
+  }
+}
+
+/* ================================
+   HIGH DPI SUPPORT
+   ================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .cursor-core {
+    transform: translate(-50%, -50%) translateZ(0);
+  }
+}
+
+/* ================================
+   BROWSER COMPATIBILITY
+   ================================ */
+
+/* Firefox specific adjustments */
+@supports (-moz-appearance: none) {
+  .enhanced-cursor {
+    transform-origin: center center;
+  }
+}
+
+/* Safari specific adjustments */
+@supports (-webkit-touch-callout: none) {
+  .cursor-glow {
+    will-change: transform, opacity, filter;
+  }
+}
+
+/* ================================
+   DEBUG MODE (for development)
+   ================================ */
+
+.enhanced-cursor-system.debug .enhanced-cursor {
+  border: 1px solid red;
+}
+
+.enhanced-cursor-system.debug .cursor-trail-particle {
+  border: 1px solid blue;
+}
+
+/* ================================
+   THEME VARIATIONS
+   ================================ */
+
+/* Dark theme */
+.theme-dark .cursor-core {
+  background: white;
+  box-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(99, 102, 241, 0.6);
+}
+
+/* Light theme */
+.theme-light .cursor-core {
+  background: #1F2937;
+  box-shadow: 
+    0 0 10px rgba(31, 41, 55, 0.8),
+    0 0 20px rgba(99, 102, 241, 0.6);
+}
+
+/* Neon theme */
+.theme-neon .cursor-core {
+  background: #00FF00;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 0, 0.8),
+    0 0 20px rgba(0, 255, 0, 0.6),
+    0 0 30px rgba(0, 255, 0, 0.4);
+}

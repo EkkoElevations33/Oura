@@ -1,0 +1,595 @@
+/* Enhanced Button Styling */
+.neural-advantage-button {
+  position: relative;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+  border-radius: 0.75rem;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  z-index: 1;
+  
+  /* Enhanced gradient background */
+  background: linear-gradient(
+    135deg,
+    rgba(147, 51, 234, 0.95),
+    rgba(79, 70, 229, 0.95),
+    rgba(109, 40, 217, 0.95)
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+  
+  /* Improved border with subtle glow */
+  border: 1px solid rgba(147, 51, 234, 0.6);
+  
+  /* Enhanced shadow for depth */
+  box-shadow: 
+    0 4px 12px rgba(147, 51, 234, 0.3),
+    0 8px 24px rgba(147, 51, 234, 0.2),
+    0 0 0 1px rgba(147, 51, 234, 0.4) inset;
+}
+
+/* Arrow icon styling */
+.neural-advantage-button svg {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+}
+
+/* Internal content for layering */
+.neural-advantage-button .button-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Animated shine overlay */
+.neural-advantage-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    transparent,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent,
+    transparent
+  );
+  transform: rotate(30deg);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 1s ease;
+  z-index: 2;
+}
+
+/* Glow effect layer */
+.neural-advantage-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(147, 51, 234, 0.8),
+    rgba(79, 70, 229, 0.6),
+    rgba(168, 85, 247, 0.8)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Hover effects */
+.neural-advantage-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 6px 20px rgba(147, 51, 234, 0.4),
+    0 12px 30px rgba(147, 51, 234, 0.25),
+    0 0 0 1px rgba(147, 51, 234, 0.6) inset;
+}
+
+.neural-advantage-button:hover::before {
+  opacity: 1;
+  transform: rotate(30deg) translate(10%, 10%);
+}
+
+.neural-advantage-button:hover::after {
+  opacity: 1;
+}
+
+.neural-advantage-button:hover svg {
+  transform: translateX(4px);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+/* Active/pressed state */
+.neural-advantage-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    0 2px 8px rgba(147, 51, 234, 0.3),
+    0 4px 12px rgba(147, 51, 234, 0.2),
+    0 0 0 1px rgba(147, 51, 234, 0.6) inset;
+  transition: all 0.1s ease;
+}
+
+/* Focus state for accessibility */
+.neural-advantage-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Animated pulse effect */
+.neural-advantage-button.cosmic-glow {
+  animation: pulseShadow 3s infinite alternate;
+}
+
+@keyframes pulseShadow {
+  0% {
+    box-shadow: 
+      0 4px 12px rgba(147, 51, 234, 0.3),
+      0 8px 24px rgba(147, 51, 234, 0.2),
+      0 0 0 1px rgba(147, 51, 234, 0.4) inset;
+  }
+  100% {
+    box-shadow: 
+      0 4px 15px rgba(147, 51, 234, 0.5),
+      0 8px 30px rgba(147, 51, 234, 0.3),
+      0 0 0 1px rgba(147, 51, 234, 0.6) inset,
+      0 0 20px 5px rgba(147, 51, 234, 0.2);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .neural-advantage-button {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .neural-advantage-button,
+  .neural-advantage-button::before,
+  .neural-advantage-button::after,
+  .neural-advantage-button svg,
+  .neural-advantage-button.cosmic-glow {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Enhanced A.I. Strategist Button Styling */
+.ai-strategist-enhanced-cta {
+  /* Enhanced gradient background with animation */
+  background: linear-gradient(135deg, #B829F7, #6B4CE6, #9333EA, #B829F7);
+  background-size: 300% 300%;
+  animation: strategistGradientShift 12s ease infinite;
+  
+  /* Enhanced glow and depth system */
+  box-shadow: 
+    0 0 20px rgba(184, 41, 247, 0.7),
+    0 0 40px rgba(184, 41, 247, 0.4),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  
+  /* Enhanced typography */
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  
+  /* Enhanced 3D perspective */
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  
+  /* Enhanced border radius */
+  border-radius: 12px;
+  
+  /* Premium border */
+  border: 1px solid rgba(184, 41, 247, 0.6);
+}
+
+/* Enhanced hover state */
+.ai-strategist-enhanced-cta:hover {
+  /* Advanced 3D transform */
+  transform: perspective(1000px) translateY(-4px) translateZ(10px) scale(1.05);
+  
+  /* Intensified glow system */
+  box-shadow: 
+    0 0 30px rgba(184, 41, 247, 0.9),
+    0 0 60px rgba(184, 41, 247, 0.5),
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  
+  /* Accelerated animation */
+  animation-duration: 6s;
+  
+  /* Enhanced border */
+  border-color: rgba(184, 41, 247, 0.8);
+}
+
+/* Icon enhancement within the CTA */
+.ai-strategist-enhanced-cta svg {
+  animation: strategistIconPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+  transition: all 0.3s ease;
+}
+
+.ai-strategist-enhanced-cta:hover svg {
+  transform: scale(1.2) rotate(5deg);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+  animation-duration: 1s;
+}
+
+/* Enhanced focus state for accessibility */
+.ai-strategist-enhanced-cta:focus-visible {
+  outline: none;
+  position: relative;
+}
+
+.ai-strategist-enhanced-cta:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #FFFFFF;
+  border-radius: 16px;
+  animation: strategistFocusPulse 1.5s ease-in-out infinite;
+  z-index: 10;
+}
+
+/* Active/click state */
+.ai-strategist-enhanced-cta:active {
+  transform: perspective(1000px) translateY(-2px) scale(1.02);
+  transition: all 0.1s ease;
+  box-shadow: 
+    0 0 25px rgba(184, 41, 247, 0.8),
+    0 0 50px rgba(184, 41, 247, 0.4),
+    0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced Typography for AI Strategist Button */
+.ai-strategist-enhanced-cta {
+  /* Typography Enhancement 1: Space Grotesk for better readability */
+  font-family: 'Space Grotesk', 'Exo 2', 'Rajdhani', sans-serif;
+  font-weight: 600; /* Reduced from 700 for better balance */
+  font-size: 1.125rem; /* 18px - optimal for readability */
+  letter-spacing: 0.02em; /* Improved tracking for clarity */
+  line-height: 1.3; /* Better line height for multi-line scenarios */
+  text-transform: none; /* Remove any forced case transformations */
+  
+  /* Enhanced spacing and dimensions */
+  padding: 1.25rem 2.5rem; /* Increased padding for better touch targets */
+  min-height: 60px; /* Ensure adequate touch target size */
+  
+  /* Typography animation on hover */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              letter-spacing 0.3s ease,
+              font-weight 0.3s ease;
+}
+
+/* Typography hover enhancement */
+.ai-strategist-enhanced-cta:hover {
+  letter-spacing: 0.04em; /* Expanded letter spacing on hover */
+  font-weight: 700; /* Increase weight on hover for emphasis */
+  
+  /* Text glow effect */
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(184, 41, 247, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Alternative Typography Option: Orbitron for futuristic feel */
+.ai-strategist-enhanced-cta.font-orbitron {
+  font-family: 'Orbitron', 'Space Grotesk', monospace;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Alternative Typography Option: Inter for modern clarity */
+.ai-strategist-enhanced-cta.font-inter {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em; /* Tighter tracking for Inter */
+  font-feature-settings: 'kern' 1, 'liga' 1; /* Enable font features */
+}
+
+/* Animation Enhancement 1: Morphing Button */
+.ai-strategist-enhanced-cta.morph-animation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, 
+    rgba(184, 41, 247, 0.2),
+    rgba(79, 70, 229, 0.2),
+    rgba(168, 85, 247, 0.3)
+  );
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: -1;
+}
+
+.ai-strategist-enhanced-cta.morph-animation:hover::before {
+  opacity: 1;
+  transform: scale(1.05);
+  animation: morphPulse 2s ease-in-out infinite;
+}
+
+@keyframes morphPulse {
+  0%, 100% { transform: scale(1.05) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(1deg); }
+}
+
+/* Animation Enhancement 2: Neural Pulse Effect */
+.ai-strategist-enhanced-cta.neural-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, 
+    transparent, 
+    rgba(184, 41, 247, 0.4), 
+    transparent,
+    rgba(184, 41, 247, 0.4),
+    transparent
+  );
+  background-size: 300% 300%;
+  opacity: 0;
+  animation: neuralScan 3s linear infinite;
+  z-index: -1;
+}
+
+.ai-strategist-enhanced-cta.neural-pulse:hover::after {
+  opacity: 1;
+  animation: neuralScan 1.5s linear infinite;
+}
+
+@keyframes neuralScan {
+  0% { background-position: 0% 0%; opacity: 0; }
+  25% { opacity: 1; }
+  50% { background-position: 100% 100%; }
+  75% { opacity: 1; }
+  100% { background-position: 200% 200%; opacity: 0; }
+}
+
+/* Animation Enhancement 3: Quantum Ripple */
+.ai-strategist-enhanced-cta.quantum-ripple {
+  overflow: hidden;
+}
+
+.ai-strategist-enhanced-cta.quantum-ripple:active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(184, 41, 247, 0.4) 50%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  animation: quantumRipple 0.8s ease-out;
+  z-index: 1;
+}
+
+@keyframes quantumRipple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+/* Focus state enhancement for accessibility */
+.ai-strategist-enhanced-cta:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.4),
+    0 0 0 6px rgba(184, 41, 247, 0.6),
+    0 0 30px rgba(184, 41, 247, 0.9),
+    0 0 60px rgba(184, 41, 247, 0.5);
+  
+  /* Enhanced focus typography */
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Loading state typography */
+.ai-strategist-enhanced-cta.loading {
+  font-size: 1rem; /* Slightly smaller when loading */
+  letter-spacing: 0.03em; /* Expanded spacing for loading text */
+}
+
+/* Icon animation within button */
+.ai-strategist-enhanced-cta svg {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ai-strategist-enhanced-cta:hover svg {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+.ai-strategist-enhanced-cta:active svg {
+  transform: scale(1.1) rotate(-2deg);
+  transition: all 0.1s ease;
+}
+/* Keyframe animations */
+@keyframes strategistGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  33% { background-position: 100% 50%; }
+  66% { background-position: 50% 100%; }
+}
+
+@keyframes strategistIconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes strategistFocusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+}
+
+/* Loading state enhancement */
+.ai-strategist-enhanced-cta.loading {
+  cursor: wait;
+  animation: strategistButtonPulse 1.5s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes strategistButtonPulse {
+  0%, 100% { transform: perspective(1000px) scale(1); }
+  50% { transform: perspective(1000px) scale(1.03); }
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+  .ai-strategist-enhanced-cta {
+    font-size: 1.125rem;
+    padding: 1rem 2rem;
+    
+    /* Enhanced mobile touch feedback */
+    -webkit-tap-highlight-color: rgba(184, 41, 247, 0.3);
+  }
+  
+  .ai-strategist-enhanced-cta:hover {
+    /* Reduced transform on mobile for better performance */
+    transform: perspective(1000px) translateY(-2px) scale(1.03);
+  }
+}
+
+/* Conversion Optimized CTA Styles */
+.conversion-optimized-cta {
+  position: relative;
+}
+
+.conversion-optimized-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 107, 53, 0.8), 
+    transparent
+  );
+  animation: attention-sweep 3s ease-in-out infinite;
+}
+
+@keyframes attention-sweep {
+  0%, 100% { opacity: 0; transform: translateX(-100%); }
+  50% { opacity: 1; transform: translateX(0); }
+}
+
+.conversion-headline {
+  text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+  animation: headline-pulse 4s ease-in-out infinite;
+}
+
+@keyframes headline-pulse {
+  0%, 100% { 
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+    transform: scale(1.01);
+  }
+}
+
+.conversion-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.conversion-optimized-primary-cta {
+  position: relative;
+  overflow: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.025em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  
+  /* Enhanced shadow for depth */
+  box-shadow: 
+    0 8px 25px rgba(255, 107, 53, 0.3),
+    0 4px 10px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.conversion-optimized-primary-cta:hover {
+  box-shadow: 
+    0 12px 35px rgba(255, 107, 53, 0.4),
+    0 6px 15px rgba(0, 0, 0, 0.25),
+    inset 0 2px 4px rgba(255, 255, 255, 0.25);
+  
+  /* Enhanced text shadow on hover */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.conversion-optimized-primary-cta:active {
+  transform: scale(1.02);
+  box-shadow: 
+    0 6px 20px rgba(255, 107, 53, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ai-strategist-enhanced-cta,
+  .ai-strategist-enhanced-cta svg,
+  .ai-strategist-enhanced-cta:hover,
+  .ai-strategist-enhanced-cta:focus-visible::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  
+  .ai-strategist-enhanced-cta:hover {
+    /* Static hover state for reduced motion */
+    box-shadow: 0 0 20px rgba(184, 41, 247, 0.6);
+    background: #9333EA;
+  }
+}

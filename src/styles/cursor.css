@@ -1,0 +1,174 @@
+/* Standard cursor styles */
+html, body {
+  cursor: default;
+}
+
+/* Regular cursor for interactive elements */
+a,
+button,
+select,
+input,
+textarea,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Text input cursor */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea {
+  cursor: text;
+}
+
+/* Remove cursor-none class that was hiding the default cursor */
+.cursor-custom {
+  cursor: none !important;
+}
+
+/* Fixed position floating button for mobile */
+.floating-phone-button {
+  position: fixed;
+  bottom: 20px; 
+  left: 20px;
+  width: 48px; 
+  height: 48px;
+  z-index: 50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  
+  @media (min-width: 768px) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Enhanced touch feedback for mobile */
+@media (hover: none) {
+  .touch-feedback {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .touch-feedback::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: inherit;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  
+  .touch-feedback:active::after {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 1;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+}
+
+/* Loading cursor styles */
+.loading-cursor {
+  cursor: wait !important;
+}
+
+/* Fixed position CTA button styles */
+.fixed-cta-button {
+  position: fixed;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  box-shadow: 0 4px 10px rgba(107, 76, 230, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fixed-cta-button:active {
+  transform: scale(0.95);
+}
+
+/* Responsive button sizes */
+.fixed-cta-button.phone-button {
+  width: 56px;
+  height: 56px;
+}
+
+/* Tooltip styles for fixed buttons */
+.cta-tooltip {
+  position: absolute;
+  background: rgba(9, 4, 24, 0.9);
+  backdrop-filter: blur(4px);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: white;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Position tooltips appropriately */
+.phone-button .cta-tooltip {
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 8px;
+}
+
+.fixed-cta-button:hover .cta-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Call button entrance animation */
+.call-button-entrance {
+  animation: call-bounce-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes call-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Call button float animation */
+.call-button-float {
+  animation: call-float 4s ease-in-out infinite;
+}
+
+@keyframes call-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Proper spacing from the edges on different screen sizes */
+@media (max-width: 640px) {
+  .fixed-cta-button.phone-button {
+    bottom: 20px;
+    left: 20px;
+    width: 56px;
+    height: 56px;
+  }
+}

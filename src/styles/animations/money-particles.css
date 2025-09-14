@@ -1,0 +1,155 @@
+/* Money Particles Animation */
+@keyframes money-particle-float {
+  0% {
+    transform: translate(0, 0) rotate(var(--rotation, 0deg));
+  }
+  100% {
+    transform: translate(
+      calc(var(--x-velocity, 0) * 100px),
+      calc(var(--y-velocity, -10) * 100px + 50px)
+    ) rotate(calc(var(--rotation, 0deg) + 360deg));
+  }
+}
+
+@keyframes money-particle-fade {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.money-particle {
+  --rotation: 0deg;
+  --x-velocity: 0;
+  --y-velocity: 0;
+  position: absolute;
+  transform-origin: center;
+}
+
+/* Gold shine effect for money symbols */
+.money-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.money-shine::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shine-sweep 3s linear infinite;
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: rotate(45deg) translate(-100%, -100%);
+  }
+  100% {
+    transform: rotate(45deg) translate(100%, 100%);
+  }
+}
+
+/* Sparkle animation */
+@keyframes sparkle-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  20% {
+    opacity: var(--sparkle-opacity, 1);
+    transform: scale(1.2);
+  }
+  50% {
+    opacity: var(--sparkle-opacity, 1);
+    transform: scale(0.8);
+  }
+  80% {
+    opacity: var(--sparkle-opacity, 1);
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes sparkle-float {
+  0% {
+    margin-left: 0;
+    margin-top: 0;
+  }
+  100% {
+    margin-left: calc(cos(var(--direction, 0rad)) * var(--speed, 1) * 50px);
+    margin-top: calc(sin(var(--direction, 0rad)) * var(--speed, 1) * 50px - 20px);
+  }
+}
+
+.sparkle-particle {
+  --direction: 0rad;
+  --speed: 1;
+  --sparkle-opacity: 1;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Shimmer effect for buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .money-particle,
+  .sparkle-particle,
+  .btn-shimmer::before {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
